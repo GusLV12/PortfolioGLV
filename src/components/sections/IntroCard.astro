@@ -1,50 +1,69 @@
 ---
+import { Mail } from 'lucide-react'
+import BrandIcon from '../BrandIcon.astro'
 import Card from '../Card.astro'
-import { Button } from '../ui/button'
+import TechIcon from '../TechIcon.astro'
+import { buttonVariants } from '../ui/button'
 import { LINKS } from '../../lib/constants'
-import { Linkedin, Github, Mail } from 'lucide-react'
+
+const ORBIT = ['React', 'TypeScript', 'C#', '.NET 10', 'Vue', 'Docker']
 ---
 
-<Card colSpan="md:col-span-3" rowSpan="md:row-span-4">
-  <div class="flex h-full w-full">
-    <div class="flex flex-col justify-between gap-4 md:max-h-[300px]">
-      <div class="flex h-full flex-col">
-        <h6 class="m-0 text-sm font-light text-gray-500">welcome</h6>
-        <p class="m-0 text-xl font-light">
-          Hi, I'm <b class="font-bold">Gustavo Linares Villegas</b>, a software
-          developer, systems engineer and with strong focus on the
-          user experience, animations and micro interactions. I love to create
-          beautiful and functional interfaces, I am passionate about technology
-          and I am always looking for new challenges.
-        </p>
-      </div>
-      <div class="flex gap-4">
-        <a href={LINKS.github} aria-label="github profile" target="_blank">
-          <Button aria-label="github profile">
-            <Github />
-            <span class="sr-only">GitHub Profile</span>
-          </Button>
+<Card class="md:col-span-2 lg:col-span-3">
+  <div class="flex h-full flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+    <div class="flex flex-col gap-6 sm:h-full sm:justify-between">
+      <h1 class="max-w-[42ch] text-xl leading-normal font-normal text-pretty lg:text-[1.375rem]">
+        Hi, I'm <b class="font-bold">Gustavo Linares Villegas</b>, a software
+        developer and systems engineer with a strong focus on user experience,
+        animations and micro interactions. I love to create beautiful and
+        functional interfaces, I am passionate about technology and I am always
+        looking for new challenges.
+      </h1>
+      <div class="flex gap-3">
+        <a
+          href={LINKS.github}
+          aria-label="GitHub profile"
+          target="_blank"
+          rel="noreferrer"
+          class={buttonVariants({ class: 'h-11 w-14' })}
+        >
+          <BrandIcon name="github" />
         </a>
-        <a href={LINKS.linkedin} aria-label="linkeding profile" target="_blank">
-          <Button aria-label="linkedin profile">
-            <Linkedin />
-            <span class="sr-only">Linkedin Profile</span>
-          </Button>
+        <a
+          href={LINKS.linkedin}
+          aria-label="LinkedIn profile"
+          target="_blank"
+          rel="noreferrer"
+          class={buttonVariants({ class: 'h-11 w-14' })}
+        >
+          <BrandIcon name="linkedin" />
         </a>
-        <a href={LINKS.mail} aria-label="mail profile" target="_blank">
-          <Button>
-            <Mail />
-            <span class="sr-only">Email contact</span>
-          </Button>
+        <a
+          href={LINKS.mail}
+          aria-label="Send me an email"
+          class={buttonVariants({ class: 'h-11 w-14' })}
+        >
+          <Mail size={20} aria-hidden="true" />
         </a>
       </div>
     </div>
-    <img
-      width="300"
-      height="300"
-      src="/perfil.png"
-      class="pointer-events-none absolute bottom-[-20px] right-[-110px] z-[-1] max-h-[300px] w-auto select-none opacity-50 md:relative md:bottom-auto md:right-auto md:z-auto md:opacity-100 rounded-full"
-      alt="Gustavo Linares Villegas"
-    />
+    <div class="relative size-28 shrink-0 select-none sm:mr-4 sm:size-52 lg:size-72">
+      <img
+        width="640"
+        height="640"
+        src="/perfil.webp"
+        fetchpriority="high"
+        class="size-full rounded-full object-cover"
+        alt="Gustavo Linares Villegas"
+      />
+      {ORBIT.map((name, i) => (
+        <span
+          class="orbit-item bg-card absolute hidden size-12 place-items-center rounded-full border sm:grid"
+          style={`--a:${-150 + i * 60}deg;--d:${250 + i * 70}ms`}
+        >
+          <TechIcon name={name} class="size-6" />
+        </span>
+      ))}
+    </div>
   </div>
 </Card>

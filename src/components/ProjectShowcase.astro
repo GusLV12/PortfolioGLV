@@ -1,0 +1,105 @@
+---
+import { ArrowRight, ArrowUpRight, Check, Copy } from 'lucide-react'
+import CalendarScene from './scenes/CalendarScene.astro'
+import CameraScene from './scenes/CameraScene.astro'
+import GameScene from './scenes/GameScene.astro'
+import LedgerScene from './scenes/LedgerScene.astro'
+import Prompt from './Prompt.astro'
+import TechList from './TechList.astro'
+import { buttonVariants } from './ui/button'
+import { FEATURED, OTHERS } from '../lib/projects'
+
+const SCENES = {
+  ledger: LedgerScene,
+  calendar: CalendarScene,
+  camera: CameraScene,
+  game: GameScene,
+}
+const total = FEATURED.length + OTHERS.length
+---
+
+<section
+  id="projects"
+  data-file="projects.ts"
+  class="mx-auto w-full max-w-6xl scroll-mt-20 px-4 pt-20 md:px-6 md:pt-28"
+  aria-labelledby="projects-title"
+>
+  <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+    <div>
+      <Prompt command="ls ~/projects --featured" />
+      <h2
+        id="projects-title"
+        class="text-5xl font-bold tracking-tight md:text-7xl"
+      >
+        What I've built
+      </h2>
+      <p class="text-muted-foreground mt-4 max-w-[48ch] text-lg leading-relaxed text-pretty">
+        Web platforms, Android and desktop software, from the database to the
+        interface.
+      </p>
+    </div>
+    <a href="/portfolio" class={buttonVariants({ class: 'h-11 px-5' })}>
+      See all {total} projects <ArrowRight size={18} aria-hidden="true" />
+    </a>
+  </div>
+
+  <ol class="mt-10 space-y-6 md:mt-14" data-stack-list>
+    {FEATURED.map((project, i) => {
+      const Illustration = SCENES[project.scene]
+      return (
+        <li
+          class="showcase bg-card grid grid-cols-1 items-center *:min-w-0 gap-x-10 gap-y-7 rounded-lg border p-4 sm:p-6 lg:grid-cols-[7fr_5fr] lg:p-8"
+          style={`--i:${i}`}
+        >
+          <Illustration />
+          <div>
+            <h3 class="text-3xl leading-[1.08] font-bold tracking-tight md:text-4xl">
+              {project.name}
+            </h3>
+            <p class="text-muted-foreground mt-2.5 text-sm">
+              {[project.role, project.status].filter(Boolean).join(' · ')}
+            </p>
+            <p class="mt-4 text-lg leading-relaxed text-pretty">
+              {project.summary}
+            </p>
+            <TechList items={project.stack} class="mt-5" />
+            <button
+              type="button"
+              class="clone pressable bg-background hover:border-primary mt-5 flex h-11 w-full items-center gap-3 border px-3.5 text-left font-mono text-xs"
+              data-copy={`git clone ${project.href}.git`}
+              aria-label={`Copy git clone command for ${project.name}`}
+            >
+              <span class="text-primary" aria-hidden="true">
+                $
+              </span>
+              <span class="min-w-0 truncate" data-copy-label>
+                git clone {project.href.replace('https://', '')}
+              </span>
+              <Copy
+                size={16}
+                data-icon="copy"
+                className="text-muted-foreground ml-auto shrink-0"
+                aria-hidden="true"
+              />
+              <Check
+                size={16}
+                data-icon="done"
+                className="text-primary ml-auto shrink-0"
+                aria-hidden="true"
+              />
+            </button>
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`View source code of ${project.name}`}
+              class="text-link mt-3 inline-flex items-center gap-1.5 py-1.5"
+            >
+              View source code <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+          </div>
+        </li>
+      )
+    })}
+  </ol>
+</section>

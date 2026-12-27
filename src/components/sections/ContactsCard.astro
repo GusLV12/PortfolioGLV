@@ -3,31 +3,39 @@ import Card from '../Card.astro'
 import { LINKS } from '../../lib/constants'
 ---
 
-<Card colSpan="md:col-span-1" rowSpan="md:row-span-4">
-  <div class="h-full">
-    <header class="flex items-center">
-      <h1 class="text-xl font-bold text-foreground">
-        Let's start working together!
-      </h1>
-    </header>
-    <address class="mt-4 flex flex-col">
-      <h2 class="text-gray-500">Contact Details</h2>
-      <p>guslinaresv@gmail.com</p>
-      <p>Mexico City, México mx.</p>
-    </address>
-    <div class="mt-4 flex w-fit flex-col">
-      <h2 class="text-gray-500">Socials</h2>
-      <ul>
+<Card class="lg:row-span-2" title="Let's start working together!">
+  <address class="mt-5 flex flex-col gap-6 text-sm not-italic">
+    <div>
+      <h3 class="text-muted-foreground">Contact details</h3>
+      <a href={LINKS.mail} class="text-link mt-1 inline-block py-1 break-all">
+        guslinaresv@gmail.com
+      </a>
+      <p class="py-1">Mexico City, México</p>
+    </div>
+    <div>
+      <h3 class="text-muted-foreground">Socials</h3>
+      <ul class="mt-1">
         <li>
-          <a href={LINKS.linkedin} target="_blank">Linkedin</a>
+          <a
+            href={LINKS.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            class="text-link inline-block py-1"
+          >
+            LinkedIn
+          </a>
         </li>
         <li>
-          <a href={LINKS.github} target="_blank">Github</a>
+          <a
+            href={LINKS.github}
+            target="_blank"
+            rel="noreferrer"
+            class="text-link inline-block py-1"
+          >
+            GitHub
+          </a>
         </li>
-        <!-- <li>
-          <a href={LINKS.instagram} target="_blank">Instagram</a>
-        </li> -->
       </ul>
     </div>
-  </div>
+  </address>
 </Card>

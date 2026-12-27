@@ -1,0 +1,141 @@
+---
+import { ArrowRight, GitBranch } from 'lucide-react'
+import Prompt from './Prompt.astro'
+import TechList from './TechList.astro'
+import { buttonVariants } from './ui/button'
+import { EXPERIENCE } from '../lib/constants'
+
+const [current, ...previous] = EXPERIENCE
+const branch = (name: string) =>
+  name
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[^a-z]/g, '')
+const month = (date?: string) =>
+  date && date !== 'Present' ? new Date(`${date} 1`) : new Date()
+// Cada tramo mide lo que duró el empleo
+const TIMELINE = [...EXPERIENCE].reverse().map((entry) => ({
+  ...entry,
+  span: Math.max(
+    1,
+    (month(entry.end).getTime() - month(entry.start).getTime()) / 2.63e9 + 1,
+  ),
+}))
+---
+
+<section
+  id="work"
+  data-file="experience.json"
+  class="mx-auto w-full max-w-6xl scroll-mt-20 px-4 pt-16 md:px-6 md:pt-20"
+  aria-labelledby="work-title"
+>
+  <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+    <div>
+      <Prompt command="git log --graph --author=gustavo" />
+      <h2
+        id="work-title"
+        class="text-5xl font-bold tracking-tight outline-none md:text-7xl"
+      >
+        Where I've worked
+      </h2>
+    </div>
+    <a href="/work" class={buttonVariants({ class: 'h-11 px-5' })}>
+      See full experience <ArrowRight size={18} aria-hidden="true" />
+    </a>
+  </div>
+
+  <div
+    class="career mt-10 flex gap-1.5 max-md:hidden"
+    data-in-view
+    aria-hidden="true"
+  >
+    {TIMELINE.map(({ company, start, end, span }, i) => (
+      <div class="min-w-0" style={`flex:${span.toFixed(1)} 1 0;--i:${i}`}>
+        <div
+          class:list={[
+            'career-bar h-2 rounded-full',
+            end === 'Present' ? 'bg-primary' : 'bg-muted-foreground/50',
+          ]}
+        />
+        <p class="mt-2.5 truncate text-sm">
+          <span class="font-medium">{company}</span>{' '}
+          <span class="text-muted-foreground">{start?.split(' ')[1]}</span>
+        </p>
+      </div>
+    ))}
+  </div>
+
+  <ol class="mt-8 grid gap-4 md:gap-6 lg:grid-cols-[7fr_5fr]">
+    {current && (
+      <li class="bg-action text-action-foreground rounded-lg p-5 sm:p-8 lg:col-span-2 lg:p-10">
+        <p
+          class="mb-5 flex items-center gap-2 font-mono text-sm"
+          aria-hidden="true"
+        >
+          <GitBranch size={16} /> HEAD -&gt; {branch(current.company)}
+        </p>
+        <div class="flex flex-wrap items-start justify-between gap-x-8 gap-y-3">
+          <h3>
+            <span class="block text-[clamp(1.5rem,8.5vw,2.25rem)] leading-none font-bold tracking-tight sm:text-5xl md:text-7xl">
+              {current.company}
+            </span>
+            <span class="mt-3 block text-xl font-medium md:text-2xl">
+              {current.position}
+            </span>
+          </h3>
+          <p class="flex items-center gap-2.5 text-lg font-medium">
+            <span
+              class="career-now size-2.5 rounded-full bg-current"
+              aria-hidden="true"
+            />
+            {current.start} – {current.end}
+          </p>
+        </div>
+        <ul class="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:mt-10">
+          {current.highlights.map(({ title, text }) => (
+            <li>
+              <h4 class="text-lg font-semibold">{title}</h4>
+              <p class="mt-1 leading-relaxed text-pretty">{text}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="bg-card mt-8 w-fit rounded-md px-4 py-2.5">
+          <TechList items={current.stack} />
+        </div>
+      </li>
+    )}
+    {previous.map((entry) => (
+      <li class="bg-card flex flex-col rounded-lg border p-5 sm:p-8">
+        <p
+          class="text-muted-foreground mb-4 flex items-center gap-2 font-mono text-sm"
+          aria-hidden="true"
+        >
+          <GitBranch size={16} /> {branch(entry.company)}
+        </p>
+        <h3>
+          <span class="block text-4xl leading-none font-bold tracking-tight md:text-5xl">
+            {entry.company}
+          </span>
+          <span class="mt-2.5 block text-lg font-medium">{entry.position}</span>
+        </h3>
+        <p class="text-muted-foreground mt-1">
+          {entry.start} – {entry.end}
+        </p>
+        <ul
+          class:list={[
+            'mt-6 mb-7 grid gap-x-8 gap-y-5',
+            entry.highlights.length > 1 && 'sm:grid-cols-2',
+          ]}
+        >
+          {entry.highlights.map(({ title, text }) => (
+            <li>
+              <h4 class="font-semibold">{title}</h4>
+              <p class="mt-1 leading-relaxed text-pretty">{text}</p>
+            </li>
+          ))}
+        </ul>
+        <TechList items={entry.stack} class="mt-auto" />
+      </li>
+    ))}
+  </ol>
+</section>

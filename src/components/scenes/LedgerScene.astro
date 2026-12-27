@@ -1,0 +1,103 @@
+---
+import Scene from './Scene.astro'
+
+const ROWS = [150, 110, 170, 128]
+---
+
+<Scene name="AI Stock Intelligence">
+  {[
+    { x: 44, y: 36, label: 'XLSX', d: 0 },
+    { x: 74, y: 92, label: 'PDF', d: 140 },
+  ].map((s) => (
+    <g class="s-in" style={`--d:${s.d}ms;--fx:-50px`}>
+      <rect
+        x={s.x}
+        y={s.y}
+        width="84"
+        height="100"
+        rx="8"
+        class="soft"
+        stroke="var(--border)"
+        stroke-width="2"
+      />
+      <text x={s.x + 42} y={s.y + 30} text-anchor="middle" class="ink">
+        {s.label}
+      </text>
+      <path
+        d={`M${s.x + 16} ${s.y + 52}h52M${s.x + 16} ${s.y + 66}h40M${s.x + 16} ${s.y + 80}h48`}
+        class="line-dim"
+      />
+    </g>
+  ))}
+  <rect
+    x="216"
+    y="36"
+    width="304"
+    height="156"
+    rx="10"
+    class="surface"
+    stroke="var(--border)"
+    stroke-width="2"
+  />
+  <text x="234" y="64" class="dim">
+    Ledger
+  </text>
+  {ROWS.map((width, i) => (
+    <g class="s-in" style={`--d:${500 + i * 220}ms;--fx:-110px`}>
+      <circle
+        cx="242"
+        cy={90 + i * 27}
+        r="6"
+        class={i === 2 ? 'cool' : 'hot'}
+      />
+      <rect
+        x="260"
+        y={85 + i * 27}
+        width={width}
+        height="10"
+        rx="5"
+        class="soft"
+      />
+      <rect
+        x={504 - 40}
+        y={85 + i * 27}
+        width="40"
+        height="10"
+        rx="5"
+        class="dim"
+      />
+    </g>
+  ))}
+  <path d="M40 344H520" class="line" />
+  <clipPath id="ledger-clip">
+    <rect
+      x="40"
+      y="210"
+      width="480"
+      height="140"
+      class="s-wipe"
+      style="--d:1500ms;--t:1500ms"
+    />
+  </clipPath>
+  <path
+    d="M40 326C110 316 140 300 200 304S310 276 370 274S470 258 520 252"
+    class="line-dim"
+    stroke-dasharray="6 7"
+    clip-path="url(#ledger-clip)"
+  />
+  <path
+    pathLength="1"
+    d="M40 330L96 312L140 322L196 288L244 300L300 262L352 284L410 246L456 256L520 234"
+    class="line-hot s-draw"
+    style="--d:1500ms;--t:1500ms"
+  />
+  <g class="s-pop" style="--d:2850ms">
+    <circle cx="520" cy="234" r="7" class="hot" />
+    <text x="40" y="236" class="ink">
+      Portfolio
+    </text>
+    <text x="130" y="236" class="dim">
+      vs. S&amp;P 500
+    </text>
+  </g>
+</Scene>

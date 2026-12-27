@@ -9,29 +9,20 @@ interface Props {
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
-
-if (Astro.props.ogImage === undefined) {
-  Astro.props.ogImage = new URL('View1.png', canonicalURL)
-}
-
-const { title, description, ogImage } = Astro.props
-
-const baseUrl = import.meta.env.PUBLIC_BASE_URL || Astro.site
+const {
+  title,
+  description,
+  ogImage = new URL('/perfil.png', Astro.site),
+} = Astro.props
 ---
 
 <meta charset="utf-8" />
 <meta name="robots" content="index, follow" />
-<meta name="googlebot" content="index, follow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="generator" content={Astro.generator} />
 <link rel="canonical" href={canonicalURL} />
-<link
-  rel="shortcut icon"
-  type="image/svg+xml"
-  href={`${baseUrl}g.svg`}
-/>
+<link rel="icon" type="image/svg+xml" href="/g.svg" />
 <title>{title}</title>
-<meta name="title" content={title} />
 <meta name="description" content={description} />
 
 <meta property="og:type" content="website" />
@@ -40,8 +31,28 @@ const baseUrl = import.meta.env.PUBLIC_BASE_URL || Astro.site
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImage} />
 
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={canonicalURL} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={ogImage} />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<script is:inline>
+  // Se aplica antes de pintar para que el tema no parpadee
+  window.applyTheme = () => {
+    const theme = localStorage.getItem('theme') || 'dark'
+    const isDark =
+      theme === 'dark' ||
+      (theme === 'system' &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches)
+    document.documentElement.classList.toggle('dark', isDark)
+  }
+
+  if (!window.themeReady) {
+    window.themeReady = true
+    window.applyTheme()
+    document.addEventListener('astro:after-swap', () => window.applyTheme())
+    window
+      .matchMedia('(prefers-color-scheme: dark)')
+      .addEventListener('change', () => window.applyTheme())
+  }
+</script>

@@ -1,0 +1,185 @@
+/* Comandos que se escriben al entrar en pantalla */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .prompt span {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .prompt[data-seen] span {
+    clip-path: inset(0);
+    transition: clip-path calc(var(--n) * 32ms) steps(var(--n));
+  }
+}
+
+/* Márgenes de editor */
+.gutter {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+  color: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
+  font: 12px/28px var(--font-mono);
+}
+
+@media (min-width: 84rem) {
+  .gutter {
+    display: block;
+  }
+}
+
+.gutter-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3.5rem;
+  padding-right: 0.875rem;
+  border-right: 1px solid var(--border);
+  font: inherit;
+  text-align: right;
+}
+
+.gutter-glyphs {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: calc((100% - 72rem) / 2 - 1.5rem);
+}
+
+.gutter-glyphs span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  font-size: 15px;
+}
+
+/* Esquinas de estado */
+.status {
+  display: none;
+}
+
+@media (min-width: 96rem) and (scripting: enabled) {
+  .status {
+    position: fixed;
+    bottom: 1.25rem;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted-foreground);
+    font: 12px/1 var(--font-mono);
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.375rem;
+    background: var(--background);
+  }
+}
+
+/* Comando para clonar */
+.clone [data-icon='done'],
+.clone[data-copied] [data-icon='copy'] {
+  display: none;
+}
+
+.clone[data-copied] [data-icon='done'] {
+  display: block;
+}
+
+/* Buscador de comandos */
+.palette {
+  width: min(36rem, calc(100vw - 2rem));
+  margin: 14dvh auto auto;
+  padding: 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+}
+
+.palette::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+
+.palette-item:is(:hover, :focus-visible),
+.palette:has(input:focus)
+  li:not([hidden]):not(li:not([hidden]) ~ li)
+  > .palette-item {
+  background: var(--secondary);
+}
+
+/* Cortina de código */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  overflow: hidden;
+}
+
+.curtain span {
+  flex: 1 1 0;
+  transform: translateY(-101%);
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  color: color-mix(in srgb, var(--muted-foreground) 50%, transparent);
+  font: 14px/22px var(--font-mono);
+  text-align: center;
+  white-space: pre;
+}
+
+.curtain span:nth-of-type(3n + 1) {
+  color: var(--primary);
+}
+
+.curtain p {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  visibility: hidden;
+  padding: 0.75rem 1.5rem;
+  background: var(--card);
+  color: var(--foreground);
+  font: 700 clamp(1.5rem, 5vw, 3rem) / 1.2 var(--font-mono);
+  white-space: nowrap;
+}
+
+.curtain p[data-typing] {
+  visibility: visible;
+  animation: curtain-type 330ms steps(var(--n)) both;
+}
+
+@keyframes curtain-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gutter-glyphs span {
+    animation: gutter-float var(--t) ease-in-out var(--d) infinite alternate;
+  }
+
+  [data-paused] .gutter-glyphs span {
+    animation-play-state: paused;
+  }
+
+  .palette[open] {
+    animation: palette-in 180ms var(--ease-out-strong);
+  }
+}
+
+@keyframes gutter-float {
+  to {
+    transform: translate(10px, 70px) rotate(12deg);
+  }
+}
+
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+}

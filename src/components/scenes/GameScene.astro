@@ -1,0 +1,126 @@
+---
+import Scene from './Scene.astro'
+
+const cell = (i: number) => ({
+  cx: 74 + (i % 3) * 66,
+  cy: 124 + Math.floor(i / 3) * 66,
+})
+const MOVES = [
+  [0, 'x'],
+  [2, 'o'],
+  [4, 'x'],
+  [6, 'o'],
+] as const
+const cross = (i: number) => {
+  const { cx, cy } = cell(i)
+  return `M${cx - 14} ${cy - 14}l28 28M${cx + 14} ${cy - 14}l-28 28`
+}
+const PRUNED = [
+  { x: 300, leaves: [280, 320] },
+  { x: 490, leaves: [470, 510] },
+]
+---
+
+<Scene name="General Game Player">
+  <path
+    d="M107 92V288M173 92V288M41 157H239M41 223H239"
+    stroke="var(--border)"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+  {MOVES.map(([i, mark], n) =>
+    mark === 'x' ? (
+      <path
+        d={cross(i)}
+        class="line-ink s-pop"
+        style={`--d:${200 + n * 220}ms`}
+      />
+    ) : (
+      <circle
+        {...cell(i)}
+        r="15"
+        fill="none"
+        stroke="var(--muted-foreground)"
+        stroke-width="5"
+        class="s-pop"
+        style={`--d:${200 + n * 220}ms`}
+      />
+    ),
+  )}
+  {PRUNED.map((branch, b) => (
+    <g class="s-prune" style={`--d:${2200 + b * 350}ms`}>
+      <path
+        pathLength="1"
+        d={`M395 104L${branch.x} 190`}
+        class="line-dim s-draw"
+        style="--d:1150ms"
+      />
+      {branch.leaves.map((leaf) => (
+        <g>
+          <path
+            pathLength="1"
+            d={`M${branch.x} 190L${leaf} 276`}
+            class="line-dim s-draw"
+            style="--d:1500ms"
+          />
+          <circle
+            cx={leaf}
+            cy="276"
+            r="11"
+            class="dim s-pop"
+            style="--d:1800ms"
+          />
+        </g>
+      ))}
+      <circle
+        cx={branch.x}
+        cy="190"
+        r="14"
+        class="dim s-pop"
+        style="--d:1450ms"
+      />
+    </g>
+  ))}
+  {PRUNED.map((branch, b) => (
+    <path
+      d={`M${(395 + branch.x) / 2 - 9} 138l18 18m0 -18l-18 18`}
+      class="line-hot s-pop"
+      style={`--d:${2200 + b * 350}ms`}
+    />
+  ))}
+  <path
+    pathLength="1"
+    d="M395 104V190L375 276"
+    class="line-dim s-draw"
+    style="--d:1150ms"
+  />
+  <path
+    pathLength="1"
+    d="M395 190L415 276"
+    class="line-dim s-draw"
+    style="--d:1500ms"
+  />
+  <circle cx="375" cy="276" r="11" class="dim s-pop" style="--d:1800ms" />
+  <path
+    pathLength="1"
+    d="M395 104V190L415 276"
+    class="line-hot s-draw"
+    style="--d:2950ms;--t:600ms"
+  />
+  <circle cx="395" cy="104" r="18" class="ink s-pop" style="--d:1050ms" />
+  <circle cx="395" cy="190" r="14" class="ink s-pop" style="--d:1450ms" />
+  <circle cx="415" cy="276" r="13" class="hot s-pop" style="--d:3400ms" />
+  <path d={cross(8)} class="line-hot s-pop" style="--d:3650ms;stroke-width:6" />
+  <path
+    pathLength="1"
+    d="M52 102L228 278"
+    class="line-hot s-draw"
+    style="--d:3950ms"
+  />
+  <text x="140" y="60" text-anchor="middle" class="dim">
+    Rules in GDL
+  </text>
+  <text x="395" y="60" text-anchor="middle" class="dim">
+    Minimax, alpha-beta
+  </text>
+</Scene>

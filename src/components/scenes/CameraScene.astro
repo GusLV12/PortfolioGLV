@@ -1,0 +1,105 @@
+---
+import Scene from './Scene.astro'
+---
+
+<Scene name="FaroLink">
+  <symbol id="faro" viewBox="0 0 200 130">
+    <rect width="200" height="130" style="fill:var(--secondary)" />
+    <path d="M0 104Q50 94 100 104T200 104V130H0Z" style="fill:var(--action)" />
+    <path d="M56 108L62 50H82L88 108Z" style="fill:var(--foreground)" />
+    <path d="M60 70h24l1.500 14H58.500Z" style="fill:var(--primary)" />
+    <rect x="60" y="36" width="24" height="14" style="fill:var(--primary)" />
+    <path d="M57 36L72 22L87 36Z" style="fill:var(--foreground)" />
+  </symbol>
+  <path
+    d="M136 318V338Q136 350 148 350H382Q394 350 394 338V296"
+    fill="none"
+    stroke="var(--border)"
+    stroke-width="8"
+  />
+  <path
+    d="M136 318V338Q136 350 148 350H382Q394 350 394 338V296"
+    fill="none"
+    stroke="var(--primary)"
+    stroke-width="4"
+    stroke-linecap="round"
+    class="s-flow s-in"
+    style="--d:2300ms"
+  />
+  <rect
+    x="76"
+    y="58"
+    width="120"
+    height="260"
+    rx="18"
+    class="surface"
+    stroke="var(--muted-foreground)"
+    stroke-width="3"
+  />
+  <clipPath id="phone-clip">
+    <rect x="86" y="82" width="100" height="204" rx="6" />
+  </clipPath>
+  <g clip-path="url(#phone-clip)">
+    <rect x="86" y="82" width="100" height="204" class="soft" />
+    <g class="s-pop" style="--d:300ms">
+      <use href="#faro" x="23" y="82" width="314" height="204" />
+    </g>
+  </g>
+  <circle cx="136" cy="302" r="6" class="dim" />
+  <path
+    d="M370 270h48v26h-48zM346 296h96"
+    class="surface"
+    stroke="var(--muted-foreground)"
+    stroke-width="3"
+  />
+  <rect
+    x="266"
+    y="72"
+    width="256"
+    height="198"
+    rx="12"
+    class="surface"
+    stroke="var(--muted-foreground)"
+    stroke-width="3"
+  />
+  <clipPath id="pc-clip">
+    <rect x="278" y="84" width="232" height="174" rx="5" />
+  </clipPath>
+  <g clip-path="url(#pc-clip)">
+    <rect x="278" y="84" width="232" height="174" class="soft" />
+    <g class="s-in" style="--d:2700ms">
+      <use href="#faro" x="260" y="84" width="268" height="174" />
+      <path
+        d="M368 143L560 98V190Z"
+        class="hot s-beam"
+        opacity=".35"
+        style="--d:3000ms"
+      />
+    </g>
+  </g>
+  <g class="s-flash" style="--d:900ms;--t:1700ms">
+    <rect
+      x="300"
+      y="122"
+      width="188"
+      height="98"
+      rx="10"
+      class="surface"
+      stroke="var(--border)"
+      stroke-width="2"
+    />
+    <text x="394" y="154" text-anchor="middle" class="ink">
+      Allow camera?
+    </text>
+    <rect x="344" y="172" width="100" height="32" rx="8" class="cool" />
+    <text x="394" y="194" text-anchor="middle" class="on-cool">
+      Allow
+    </text>
+  </g>
+  <text x="136" y="40" text-anchor="middle" class="dim">
+    Android
+  </text>
+  <text x="394" y="52" text-anchor="middle" class="dim">
+    Windows
+  </text>
+</Scene>

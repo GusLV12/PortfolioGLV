@@ -1,28 +1,37 @@
 ---
 import Card from '../Card.astro'
+import TechIcon from '../TechIcon.astro'
+import { Badge } from '../ui/badge'
+
+const TOOLS = [
+  'JavaScript',
+  'React',
+  'Vue',
+  'Next.js',
+  'Node.js',
+  'Python',
+  'C#',
+  'SQL',
+  'Azure',
+]
 ---
 
-<Card colSpan="md:col-span-1" rowSpan="md:row-span-6" title="About me">
-  <div class="flex flex-col gap-2">
-    <p class="text-sm font-light">
-      Hi, I'm Gustavo, a FullStack software developer from México Mx.
-      <br />
-      <br />
-      My primary tools of choice includes:
-      <ul class="list-inside list-disc">
-        <li>JavaScript</li>
-        <li>React</li>
-        <li>Vue</li>
-        <li>Nextjs</li>
-        <li>Nodejs</li>
-        <li>Python</li>
-        <li>C#</li>
-        <li>SQL</li>
-        <li>Azure</li>
+<Card title="About me">
+  <div class="mt-3 flex flex-col gap-5 text-sm leading-relaxed">
+    <p>Hi, I'm Gustavo, a full stack software developer from México.</p>
+    <div>
+      <h3 class="text-muted-foreground">My primary tools of choice</h3>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        {TOOLS.map((tool) => (
+          <li>
+            <Badge variant="secondary">
+              <TechIcon name={tool} class="mr-1.5 size-3.5" />
+              {tool}
+            </Badge>
+          </li>
+        ))}
       </ul>
-    </p>
-    <p class="text-sm font-light">
-      Beyond coding, I'm passionate about philosophy, finance & IA. 
-    </p>
+    </div>
+    <p>Beyond coding, I'm passionate about philosophy, finance & AI.</p>
   </div>
 </Card>

@@ -1,0 +1,154 @@
+---
+import { Code } from 'astro:components'
+import { FileCode2 } from 'lucide-react'
+import { EXPERIENCE } from '../../lib/constants'
+import { FEATURED, SKILLS } from '../../lib/projects'
+
+// Las tecnologías salen de SKILLS para que siempre coincidan con el sitio
+const list = (area: string, max = 5) =>
+  `[${(SKILLS.find((skill) => skill.area === area)?.items ?? [])
+    .slice(0, max)
+    .map((item) => `'${item}'`)
+    .join(', ')}]`
+
+const profile = `const gustavo: Developer = {
+  name: 'Gustavo Linares Villegas',
+  role: 'Full Stack .NET Developer',
+  location: 'Mexico City',
+  now: 'Building .NET 10 and TypeScript software at Compuevolución',
+  before: ['Web Developer at WebDeCero', 'Data Intern at NISSAN'],
+  studying: 'Computer Systems Engineering at IPN ESCOM',
+
+  // The tools I work with
+  stack: {
+    languages: ${list('Languages')},
+    backend: ${list('Backend')},
+    frontend: ${list('Frontend')},
+    databases: ${list('Databases')},
+    cloud: ${list('Cloud and DevOps')},
+  },
+
+  // What I can bring to your team
+  iCanHelpWith: [
+    'Web products from the database to the interface',
+    'REST APIs and microservices',
+    'Accessible, responsive interfaces',
+    'Electronic invoicing (CFDI) and licensing',
+    'Cloud deployments with CI/CD',
+  ],
+
+  howIWork: ['Agile / Scrum', 'root cause first', 'traceable changes'],
+  homeLab: ['Linux', 'private VPN', 'network-wide DNS filtering'],
+  interests: ['philosophy', 'finance', 'AI'],
+  lookingFor: 'new challenges',
+}
+
+export default gustavo`
+
+const stack = `{\n${SKILLS.map(({ area, items }) => `  ${JSON.stringify(area.toLowerCase())}: [\n${items.map((item) => `    ${JSON.stringify(item)}`).join(',\n')}\n  ]`).join(',\n')}\n}`
+
+const experience = `[\n${EXPERIENCE.map(({ position, company, start, end }) => `  {\n    "role": ${JSON.stringify(position)},\n    "company": ${JSON.stringify(company)}${start ? `,\n    "period": ${JSON.stringify(`${start} - ${end}`)}` : ''}\n  }`).join(',\n')}\n]`
+
+const FILES = [
+  { name: 'gustavo.ts', lang: 'ts', code: profile },
+  { name: 'stack.json', lang: 'json', code: stack },
+  { name: 'experience.json', lang: 'json', code: experience },
+] as const
+
+const transformers = [
+  {
+    line(node: { properties: Record<string, unknown> }, line: number) {
+      node.properties.style = `--i:${line}`
+    },
+  },
+]
+---
+
+<div class="flex h-full flex-col" data-tabs>
+  <div
+    class="flex shrink-0 overflow-x-auto border-b"
+    role="tablist"
+    aria-label="Open files"
+  >
+    {FILES.map(({ name }, i) => (
+      <button
+        type="button"
+        role="tab"
+        id={`tab-${i}`}
+        aria-controls={`file-${i}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? 0 : -1}
+        class="text-muted-foreground hover:text-foreground aria-selected:text-foreground aria-selected:border-primary flex h-10 shrink-0 items-center gap-2 rounded-none border-b-2 border-transparent px-4 font-mono text-xs -outline-offset-2 focus-visible:ring-inset"
+      >
+        <FileCode2 size={14} aria-hidden="true" />
+        {name}
+      </button>
+    ))}
+  </div>
+  {FILES.map(({ code, lang }, i) => (
+    <div
+      role="tabpanel"
+      id={`file-${i}`}
+      aria-labelledby={`tab-${i}`}
+      hidden={i !== 0}
+      tabindex="0"
+      class="editor-code min-h-48 flex-1 overflow-auto py-3 -outline-offset-2 focus-visible:outline-2"
+    >
+      <Code
+        code={code}
+        lang={lang}
+        themes={{ light: 'github-light', dark: 'github-dark' }}
+        transformers={transformers}
+      />
+    </div>
+  ))}
+  <form
+    class="terminal bg-background flex h-32 shrink-0 flex-col border-t font-mono text-[13px] leading-6"
+    data-terminal={JSON.stringify({
+      projects: FEATURED.map(({ name }) => name),
+      companies: EXPERIENCE.map(({ company }) => company),
+    })}
+  >
+    <div
+      class="min-h-0 flex-1 overflow-auto px-4 pt-2"
+      data-output
+      role="log"
+      aria-label="Terminal output"
+      tabindex="0"
+    >
+      <p>
+        Hi! Type{' '}
+        <button type="button" class="text-link" data-run="help">
+          help
+        </button>{' '}
+        or try{' '}
+        <button type="button" class="text-link" data-run="projects">
+          projects
+        </button>
+        ,{' '}
+        <button type="button" class="text-link" data-run="contact">
+          contact
+        </button>{' '}
+        or{' '}
+        <button type="button" class="text-link" data-run="sudo hire gustavo">
+          sudo hire gustavo
+        </button>
+        .
+      </p>
+    </div>
+    <label class="flex shrink-0 items-center gap-2 px-4 pb-2">
+      <span class="text-primary" aria-hidden="true">
+        guslv:~$
+      </span>
+      <span class="sr-only">Terminal command</span>
+      <input
+        name="command"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="go"
+        class="caret-primary h-8 min-w-0 flex-1 bg-transparent outline-none max-lg:text-base"
+      />
+    </label>
+  </form>
+</div>

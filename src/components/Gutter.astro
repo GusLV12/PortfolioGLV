@@ -1,0 +1,35 @@
+---
+// Márgenes de editor: números de línea a la izquierda y símbolos a la derecha
+const LINES = Array.from({ length: 500 }, (_, i) => i + 1).join('\n')
+const GLYPHS = [
+  '=>',
+  '{ }',
+  '</>',
+  '&&',
+  '[ ]',
+  '??',
+  '::',
+  '( )',
+  '#',
+  '!=',
+  '+=',
+  ';;',
+  '0x',
+  '/*',
+  '*/',
+  '|>',
+]
+---
+
+<div class="gutter" aria-hidden="true">
+  <pre class="gutter-lines">{LINES}</pre>
+  <div class="gutter-glyphs">
+    {GLYPHS.map((glyph, i) => (
+      <span
+        style={`--x:${(i * 41) % 80}%;--y:${(i / GLYPHS.length) * 100}%;--t:${7 + (i % 5) * 1.6}s;--d:${-(i * 2.3)}s`}
+      >
+        {glyph}
+      </span>
+    ))}
+  </div>
+</div>

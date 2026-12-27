@@ -1,0 +1,56 @@
+---
+import {
+  BriefcaseBusiness,
+  CodeXml,
+  FileText,
+  FolderGit2,
+  Mail,
+  User,
+} from 'lucide-react'
+import { LINKS } from '../../lib/constants'
+
+const WINDOWS = [
+  { id: 'editor', label: 'Code', Icon: CodeXml, open: true },
+  { id: 'about', label: 'About', Icon: User, open: true },
+  { id: 'contact', label: 'Contact', Icon: Mail, open: false },
+]
+const SECTIONS = [
+  { id: 'work', label: 'Work', Icon: BriefcaseBusiness },
+  { id: 'projects', label: 'Projects', Icon: FolderGit2 },
+]
+const item =
+  'dock-item pressable text-muted-foreground hover:bg-secondary hover:text-foreground relative flex items-center justify-center rounded-sm font-medium'
+---
+
+<nav class="dock bg-card border" aria-label="Quick access">
+  {WINDOWS.map(({ id, label, Icon, open }) => (
+    <button
+      type="button"
+      data-dock={id}
+      aria-controls={`win-${id}`}
+      aria-expanded={open ? 'true' : 'false'}
+      class={item}
+    >
+      <Icon size={18} aria-hidden="true" />
+      {label}
+    </button>
+  ))}
+  <span class="bg-border mx-1 h-6 w-px max-md:hidden" aria-hidden="true"></span>
+  {SECTIONS.map(({ id, label, Icon }) => (
+    <a href={`#${id}`} data-section-link={id} class={item}>
+      <Icon size={18} aria-hidden="true" />
+      {label}
+    </a>
+  ))}
+  <a href={LINKS.cv} data-open-cv class={item}>
+    <FileText size={18} aria-hidden="true" />
+    CV
+  </a>
+  <p class="text-muted-foreground ml-1 border-l py-2 pr-3 pl-4 text-sm tabular-nums max-lg:hidden">
+    Mexico City{' '}
+    <time
+      data-clock
+      class="text-foreground inline-block min-w-16 font-medium"
+    ></time>
+  </p>
+</nav>

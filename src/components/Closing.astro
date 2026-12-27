@@ -1,0 +1,46 @@
+---
+import { FileText, Mail } from 'lucide-react'
+import BrandIcon from './BrandIcon.astro'
+import Prompt from './Prompt.astro'
+import { buttonVariants } from './ui/button'
+import { LINKS } from '../lib/constants'
+---
+
+<section
+  data-file="contact.vcf"
+  class="mx-auto w-full max-w-6xl px-4 pt-24 pb-14 md:px-6 md:pt-36"
+  aria-labelledby="closing-title"
+>
+  <Prompt command="sudo hire gustavo" />
+  <h2
+    id="closing-title"
+    class="max-w-[16ch] text-5xl leading-[1.05] font-bold tracking-tight text-balance md:text-7xl"
+  >
+    Let's build something together
+  </h2>
+  <p class="mt-6">
+    <a href={LINKS.mail} class="text-link py-1 text-xl break-all md:text-2xl">
+      guslinaresv@gmail.com
+    </a>
+  </p>
+  <div class="mt-7 flex flex-wrap gap-3">
+    <a href={LINKS.mail} class={buttonVariants({ class: 'h-11 px-5' })}>
+      <Mail size={18} aria-hidden="true" /> Send an email
+    </a>
+    <a
+      href={LINKS.cv}
+      data-open-cv
+      class={buttonVariants({ variant: 'outline', class: 'h-11 px-5' })}
+    >
+      <FileText size={18} aria-hidden="true" /> Read my resume
+    </a>
+    <a
+      href={LINKS.linkedin}
+      target="_blank"
+      rel="noreferrer"
+      class={buttonVariants({ variant: 'outline', class: 'h-11 px-5' })}
+    >
+      <BrandIcon name="linkedin" /> LinkedIn
+    </a>
+  </div>
+</section>

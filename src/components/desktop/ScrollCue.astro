@@ -1,0 +1,49 @@
+---
+// Símbolos de código que caen, forman una flecha y siguen hacia abajo
+const ARROW = [
+  ['|', 0, 0],
+  ['|', 0, 1],
+  ['|', 0, 2],
+  ['\\', -2, 2],
+  ['/', 2, 2],
+  ['\\', -1, 3],
+  ['/', 1, 3],
+  ['v', 0, 3.7],
+] as const
+const LOOSE = [
+  '=>',
+  '[]',
+  '&&',
+  '0',
+  '</>',
+  '1',
+  '??',
+  '#',
+  '::',
+  '{}',
+  '!=',
+  '+=',
+]
+---
+
+<a href="#work" class="cue" data-cue>
+  <span class="cue-art" aria-hidden="true">
+    {LOOSE.map((glyph, i) => (
+      <span
+        class="cue-loose"
+        style={`--x:${Math.round((i / (LOOSE.length - 1) - 0.5) * 300)}px;--d:${(i * 1.37) % 4.2}s;--t:${3.4 + (i % 4) * 0.6}s`}
+      >
+        {glyph}
+      </span>
+    ))}
+    {ARROW.map(([glyph, x, y], i) => (
+      <span
+        class="cue-glyph"
+        style={`--x:${x * 8}px;--y:${y * 10}px;--sx:${((i * 47) % 150) - 75}px;--i:${i}`}
+      >
+        {glyph}
+      </span>
+    ))}
+  </span>
+  <span class="cue-label">See where I've worked</span>
+</a>
