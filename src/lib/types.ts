@@ -19,14 +19,12 @@ export type Socials = {
   HREF: string
 }[]
 
-export interface Project {
-  name: string;
-  img: string;
-  website?: string;
-  repositorio: string;
-  description: string;
-}
-
-export interface Logo {
-  logo: string;
+export interface Experience {
+  company: string
+  position: string
+  start?: string
+  end?: string
+  tasks: string[]
+  highlights: { title: string; text: string }[]
+  stack: string[]
 }

@@ -1,87 +1,55 @@
----
+# Gustavo Linares Villegas
 
-# Astro Portfolio
-This portfolio is created by astro
+English | [Español](README.es.md)
 
-## Design
+**Full Stack .NET Developer in Mexico City, open to new job opportunities.**
 
-![View 1](public/sudo.webp)
+I build web applications, REST APIs and cloud-ready services with C#, ASP.NET Core, TypeScript, Vue, React and SQL Server. I like finding the root cause of a problem and delivering software that is easy to maintain.
 
-## Technologies Used
+[Portfolio](https://portfolio-glv.vercel.app) · [Resume (PDF, Spanish)](public/CV-ats-GLV.pdf) · [LinkedIn](https://www.linkedin.com/in/gustavo-linares-villegas-5a39a325a/) · [Email](mailto:guslinaresv@gmail.com)
 
-This project utilizes the following technologies:
+## What I bring
 
-- **Astro**: A modern framework for building fast and efficient websites.
-- **Tailwind CSS**: A utility-first CSS framework for rapid and responsive design.
-- **Shadcn UI**: A collection of accessible and easy-to-use UI components.
-- **React**: For interactive components and advanced functionality.
+- **Business software in production:** electronic invoicing (CFDI), Microsoft license management and change auditing.
+- **Work across the whole product:** database design, APIs, accessible interfaces and deployment.
+- **Teamwork:** Agile/Scrum, Git and CI/CD.
 
-## Requirements
+## Experience
 
-Before starting, make sure you have the following requirements installed:
+| Role                      | Company        | Period                       |
+| ------------------------- | -------------- | ---------------------------- |
+| Full Stack .NET Developer | Compuevolución | March 2025 - Present         |
+| Web Developer             | WebDeCero      | January 2024 - February 2025 |
+| Data Analysis Intern      | NISSAN         | July 2023 - December 2023    |
 
-- Node.js (version 14 or higher)
-- npm or yarn
+## Skills
 
-## Installation
+| Area             | Technologies                                                   |
+| ---------------- | -------------------------------------------------------------- |
+| Languages        | C#, TypeScript, JavaScript, Python, SQL                        |
+| Backend          | .NET 10, ASP.NET Core, REST APIs, microservices, Flask, Django |
+| Frontend         | Vue, React, Svelte, Next.js, HTML, CSS, WCAG accessibility     |
+| Databases        | SQL Server, MongoDB                                            |
+| Cloud and DevOps | Azure, AWS, Google Cloud, Docker, CI/CD, GitLab, Git, Linux    |
 
-To install and run the project locally, follow these steps:
+## Selected projects
 
-1. Clone this repository:
+- [AI Stock Intelligence](https://github.com/GusLV12/ai-stock-intelligence): turns broker statements into an auditable investment ledger. Django REST and Next.js.
+- [Medical Appointments System](https://github.com/GusLV12/sistema-citas-medicas): booking for patients, doctors and administrators, built by a team of three. React, Django REST and PostgreSQL.
+- [FaroLink](https://github.com/GusLV12/FaroLink): prototype that uses an Android phone as a PC camera over USB. Kotlin and C++.
+- [General Game Player](https://github.com/GusLV12/GGP): degree project in progress, an agent designed to play from a rules file.
 
-   ```bash
-   git clone url
-   ```
+## Education
 
-2. Navigate to the project directory:
+Computer Systems Engineering, IPN ESCOM, 2023 - Present (in progress).
 
-   ```bash
-   cd portfolio
-   ```
+## About this repository
 
-3. Install the dependencies:
+This is the source code of my portfolio, built with Astro, React and Tailwind CSS. It requires Node.js 24.
 
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
+```bash
+npm install
+npm run dev
+```
 
-4. Start the development server:
-
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
-
-5. Open your browser and visit `http://localhost:3000` to see your portfolio in action.
-
-## Project Structure
-
-A brief overview of the project structure:
-
-- **/public**: Images and other static files.
-- **/src**: Contains all Astro components and pages.
-- **/styles**: Custom CSS files.
-- **astro.config.mjs**: Main configuration for Astro.
-- **tailwind.config.js**: Configuration for Tailwind CSS.
-
-## Important Considerations
-
-- **Accessibility**: Ensure your portfolio is accessible to all users, including those with disabilities.
-- **SEO**: Optimize your portfolio for search engines by adding meta tags and relevant content.
-- **Performance**: Use modern web development practices to ensure optimal performance, such as lazy loading images and minimizing CSS/JS.
-- **Responsive Design**: Make sure your portfolio looks good on devices of all sizes, from mobile to desktop screens.
-
-This project use Contentful to fetch data from the API. and load your projects section, if you want to use your contentful data add variables to your .env file.
-
-## Contributions
-
-Contributions are welcome! If you have ideas or improvements, please open an issue or submit a pull request.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
----
+Then open `http://localhost:4321`. Projects are in `src/lib/projects.ts`; experience and links are in `src/lib/constants.ts`.
