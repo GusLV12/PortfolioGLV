@@ -1,72 +1,228 @@
 ---
+import { FileCode2, FileText, Mail, Pause, Play } from 'lucide-react'
 import BaseLayout from '../layouts/BaseLayout.astro'
-import IntroCard from '../components/sections/IntroCard.astro'
-import AboutMe from '../components/sections/AboutMe.astro'
-import Card from '../components/Card.astro'
-import TimeZoneCard from '../components/sections/TimeZoneCard.astro'
-import ContactsCard from '../components/sections/ContactsCard.astro'
-import Now from '../components/sections/Now.astro'
-import CVCard from '../components/sections/CVCard.astro'
-import ExperienceCard from '../components/sections/ExperienceCard.astro'
-import StudyCard from '../components/sections/StudyCard.astro'
+import BrandIcon from '../components/BrandIcon.astro'
+import TechIcon from '../components/TechIcon.astro'
+import ExperienceShowcase from '../components/ExperienceShowcase.astro'
+import Gutter from '../components/Gutter.astro'
+import ProjectShowcase from '../components/ProjectShowcase.astro'
+import Closing from '../components/Closing.astro'
+import Dock from '../components/desktop/Dock.astro'
+import Editor from '../components/desktop/Editor.astro'
+import Resume from '../components/desktop/Resume.astro'
+import ScrollCue from '../components/desktop/ScrollCue.astro'
+import TypedName from '../components/desktop/TypedName.astro'
+import Window from '../components/desktop/Window.astro'
+import { badgeVariants } from '../components/ui/badge'
+import { buttonVariants } from '../components/ui/button'
+import { EXPERIENCE, LINKS, STUDIES } from '../lib/constants'
+import '../styles/desktop.css'
+
+const ORBIT = ['React', 'TypeScript', 'C#', '.NET 10', 'Vue', 'Docker']
+const [current, ...previous] = EXPERIENCE
+const FACTS = [
+  ['Now', `${current?.position} at ${current?.company}`],
+  ['Before', previous.map(({ company }) => company).join(', ')],
+  ['Core stack', 'C#, .NET, SQL Server, Vue, React, TypeScript'],
+  ['Studying', 'Computer Systems Engineering, IPN ESCOM'],
+  ['Based in', 'Mexico City'],
+]
 ---
 
-<script>
-  import { stagger, spring, timeline, type TimelineDefinition } from 'motion'
-  import { loaderAnimation } from '../lib/constants'
-
-  const cards = document.querySelectorAll('.card-animate')
-
-  const sequence = [
-    loaderAnimation,
-    [
-      cards,
-      { y: ['40%', '0%'], opacity: [0, 1] },
-      {
-        at: '-0.1',
-        duration: 0.4,
-        delay: stagger(0.3),
-        easing: spring({ velocity: 100, stiffness: 50, damping: 10 }),
-      },
-    ],
-  ]
-
-  timeline(sequence as TimelineDefinition)
-</script>
-
 <BaseLayout
-  title="Gustavo Linares - Front-end Developer"
-  description="Gustavo Linares - Full Stack Developer - Portfolio, Projects, CV, About Me, Contact, Timezone, Now, Experience, Tattoo, Study"
+  title="Gustavo Linares - Full Stack Developer"
+  description="Gustavo Linares, full stack developer in Mexico City. Projects, experience, resume and contact."
 >
-  <div
-    slot="loader"
-    class="loader bg-darkslate-700 fixed bottom-0 left-0 right-0 top-0 z-50 flex h-screen w-screen items-center justify-center text-3xl font-black uppercase text-neutral-50"
-  >
-  </div>
-  <main
-    class="relative m-auto grid w-full max-w-6xl gap-2 overflow-hidden p-2 sm:gap-2 sm:p-4 md:grid-cols-2 md:gap-3 md:p-6 lg:grid-cols-4 lg:grid-rows-8 lg:gap-4"
-  >
-    <IntroCard />
-    <AboutMe />
-    <CVCard />
-    <!-- <Now /> -->
-    <Card
-      colSpan="lg:col-span-2" 
-      rowSpan="md:row-span-2"
-      title="Portfolio, Projects, Development Tools & Programming Languages"
-      href="/portfolio"
-    />
-    <TimeZoneCard />
-    <ContactsCard />
-    <ExperienceCard />
-    <Card colSpan="md:col-span-1" rowSpan="md:row-span-1">
-      <div class="flex h-full flex-col justify-between">
-        <blockquote class="mt-6 border-l-2 pl-6 italic">
-          “Anything one man can imagine, other men can make real.”
-        </blockquote>
-        <p class="mt-2 text-xs">- Jules Verne</p>
+  <main class="w-full">
+    <div class="desktop p-3 sm:p-4" data-desktop>
+      <div class="desk-area grid gap-3 sm:gap-4 md:max-lg:grid-cols-2">
+        <p class="desk-empty text-muted-foreground hidden">
+          Everything is closed. Open something from the bar below.
+        </p>
+
+        <Window
+          id="about"
+          title="about.md"
+          box={[59.5, 0, 40.5, 100]}
+          open
+          order={1}
+          class="md:max-lg:col-span-2"
+        >
+          <div class="flex min-h-full flex-col justify-center gap-5 p-5 @md:px-8">
+            <div class="flex items-center gap-6 @md:gap-9">
+              <div class="relative size-24 shrink-0 @md:size-32 @xl:size-40">
+                <img
+                  width="640"
+                  height="640"
+                  src="/perfil.webp"
+                  fetchpriority="high"
+                  draggable="false"
+                  class="size-full rounded-full object-cover"
+                  alt="Gustavo Linares Villegas"
+                />
+                {ORBIT.map((name, i) => (
+                  <span
+                    class="orbit-item bg-card absolute hidden size-9 place-items-center rounded-full border @md:grid"
+                    style={`--a:${-150 + i * 60}deg;--d:${450 + i * 70}ms`}
+                  >
+                    <TechIcon name={name} class="size-5" />
+                  </span>
+                ))}
+              </div>
+              <div class="min-w-0">
+                <TypedName />
+                <p class="mt-1.5 text-pretty">
+                  Full stack .NET developer focused on user experience and micro
+                  interactions.
+                </p>
+              </div>
+            </div>
+            <dl class="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 border-t pt-4 text-[0.9375rem] leading-snug">
+              {FACTS.map(([term, detail]) => (
+                <>
+                  <dt class="text-muted-foreground">{term}</dt>
+                  <dd class="font-medium text-pretty">{detail}</dd>
+                </>
+              ))}
+            </dl>
+            <div class="flex flex-wrap gap-2">
+              <a
+                href={LINKS.cv}
+                data-open-cv
+                class={buttonVariants({ class: 'h-10 px-4' })}
+              >
+                <FileText size={18} aria-hidden="true" /> Resume
+              </a>
+              <a
+                href={LINKS.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub profile"
+                class={buttonVariants({ class: 'h-10 w-12' })}
+              >
+                <BrandIcon name="github" />
+              </a>
+              <a
+                href={LINKS.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn profile"
+                class={buttonVariants({ class: 'h-10 w-12' })}
+              >
+                <BrandIcon name="linkedin" />
+              </a>
+              <a
+                href={LINKS.mail}
+                aria-label="Send me an email"
+                class={buttonVariants({ class: 'h-10 w-12' })}
+              >
+                <Mail size={20} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          <button
+            slot="actions"
+            type="button"
+            data-typed-toggle
+            aria-pressed="false"
+            aria-label="Pause animations"
+            class="text-muted-foreground hover:text-foreground hover:bg-secondary group grid size-7 place-items-center rounded-sm motion-reduce:hidden"
+          >
+            <Pause
+              size={13}
+              className="group-aria-pressed:hidden"
+              aria-hidden="true"
+            />
+            <Play
+              size={13}
+              className="hidden group-aria-pressed:block"
+              aria-hidden="true"
+            />
+          </button>
+        </Window>
+
+        <Window
+          id="editor"
+          title="guslv - code"
+          box={[0, 0, 58.5, 100]}
+          open
+          order={0}
+          class="md:max-lg:col-span-2"
+        >
+          <Editor />
+        </Window>
+
+        <Window
+          id="contact"
+          title="contact.vcf"
+          box={[32, 14, 38, 72]}
+          order={2}
+          class="md:max-lg:col-span-2"
+        >
+          <div class="p-5">
+            <h3 class="text-2xl font-bold tracking-tight">
+              Let's start working together!
+            </h3>
+            <address class="mt-3 flex flex-col items-start not-italic">
+              <a href={LINKS.mail} class="text-link py-1 break-all">
+                guslinaresv@gmail.com
+              </a>
+              <a
+                href={LINKS.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                class="text-link py-1"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={LINKS.github}
+                target="_blank"
+                rel="noreferrer"
+                class="text-link py-1"
+              >
+                GitHub
+              </a>
+            </address>
+            <h4 class="text-muted-foreground mt-5 text-sm">Where I study</h4>
+            <ul class="mt-2 flex flex-wrap gap-2">
+              {STUDIES.map((study) => (
+                <li>
+                  <a
+                    href={study.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    class={badgeVariants({
+                      variant: 'outline',
+                      class: 'pressable hover:border-primary px-3 py-1.5',
+                    })}
+                  >
+                    {study.institution}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Window>
       </div>
-    </Card>
-    <StudyCard />
+    </div>
+    <div class="relative isolate">
+      <Gutter />
+      <ExperienceShowcase />
+      <ProjectShowcase />
+      <Closing />
+    </div>
+    <p class="status left-4" aria-hidden="true">
+      <FileCode2 size={14} /> <span data-status-file>gustavo.ts</span>
+    </p>
+    <p class="status right-4" aria-hidden="true" data-status-line>
+      Ln 1, Col 1
+    </p>
+    <ScrollCue />
+    <Dock />
+    <Resume />
   </main>
+  <script>
+    import '../lib/desktop'
+  </script>
 </BaseLayout>

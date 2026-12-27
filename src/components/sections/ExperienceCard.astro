@@ -1,26 +1,25 @@
 ---
 import Card from '../Card.astro'
-import { Button } from '../ui/button'
 import { EXPERIENCE } from '../../lib/constants'
 ---
 
-<Card colSpan="md:col-span-1" rowSpan="md:row-span-2" title="Experience">
-  <div class="mt-2 space-y-4">
-    {
-      EXPERIENCE.slice(0, 3).map((exp) => (
-        <div>
-          <h3 class="text-lg font-semibold">{exp.position}</h3>
-          <a class="text-sm text-primary" href={exp?.link ?? ''}>
-            {exp.company}
-          </a>
-          <p class="text-sm text-gray-600">
-            {exp.start} - {exp.end}
+<Card title="Experience">
+  <ul class="mt-4 space-y-4">
+    {EXPERIENCE.slice(0, 3).map((exp) => (
+      <li>
+        <h3 class="leading-snug font-semibold">{exp.position}</h3>
+        <p class="mt-1 text-sm">{exp.company}</p>
+        {exp.start && (
+          <p class="text-muted-foreground text-sm">
+            {exp.start} – {exp.end}
           </p>
-        </div>
-      ))
-    }
-    <a href="/work">
-      <Button variant="link" className="pl-0"> View More </Button>
+        )}
+      </li>
+    ))}
+  </ul>
+  <div class="mt-auto pt-4">
+    <a href="/work" class="text-link inline-block py-1.5 text-sm">
+      View more
     </a>
   </div>
 </Card>

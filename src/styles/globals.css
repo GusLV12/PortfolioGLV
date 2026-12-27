@@ -1,59 +1,294 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 20 14.3% 4.1%;
-    --card: 0 0% 100%;
-    --card-foreground: 20 14.3% 4.1%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 20 14.3% 4.1%;
-    --primary: 24.6 95% 53.1%;
-    --primary-foreground: 60 9.1% 97.8%;
-    --secondary: 60 4.8% 95.9%;
-    --secondary-foreground: 24 9.8% 10%;
-    --muted: 60 4.8% 95.9%;
-    --muted-foreground: 25 5.3% 44.7%;
-    --accent: 60 4.8% 95.9%;
-    --accent-foreground: 24 9.8% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 60 9.1% 97.8%;
-    --border: 20 5.9% 90%;
-    --input: 20 5.9% 90%;
-    --ring: 24.6 95% 53.1%;
-    --radius: 1rem;
-  }
+@custom-variant dark (&:is(.dark *));
 
-  .dark {
-    --background: 20 14.3% 4.1%;
-    --foreground: 60 9.1% 97.8%;
-    --card: 20 14.3% 4.1%;
-    --card-foreground: 60 9.1% 97.8%;
-    --popover: 20 14.3% 4.1%;
-    --popover-foreground: 60 9.1% 97.8%;
-    --primary: 20.5 90.2% 48.2%;
-    --primary-foreground: 60 9.1% 97.8%;
-    --secondary: 12 6.5% 15.1%;
-    --secondary-foreground: 60 9.1% 97.8%;
-    --muted: 12 6.5% 15.1%;
-    --muted-foreground: 24 5.4% 63.9%;
-    --accent: 12 6.5% 15.1%;
-    --accent-foreground: 60 9.1% 97.8%;
-    --destructive: 0 72.2% 50.6%;
-    --destructive-foreground: 60 9.1% 97.8%;
-    --border: 12 6.5% 15.1%;
-    --input: 12 6.5% 15.1%;
-    --ring: 20.5 90.2% 48.2%;
-  }
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(20 14.3% 4.1%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(20 14.3% 4.1%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(20 14.3% 4.1%);
+  --primary: hsl(17.5 88.3% 40.4%);
+  --primary-foreground: hsl(60 9.1% 97.8%);
+  --action: #1750a8;
+  --action-hover: #12418a;
+  --action-foreground: hsl(60 9.1% 97.8%);
+  --secondary: hsl(60 4.8% 95.9%);
+  --secondary-foreground: hsl(24 9.8% 10%);
+  --muted: hsl(60 4.8% 95.9%);
+  --muted-foreground: hsl(25 5.3% 40%);
+  --accent: hsl(60 4.8% 95.9%);
+  --accent-foreground: hsl(24 9.8% 10%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(60 9.1% 97.8%);
+  --border: hsl(20 5.9% 90%);
+  --input: hsl(20 5.9% 90%);
+  --ring: hsl(17.5 88.3% 40.4%);
+  --radius: 1rem;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: hsl(20 14.3% 4.1%);
+  --foreground: hsl(60 9.1% 97.8%);
+  --card: hsl(20 12% 5.6%);
+  --card-foreground: hsl(60 9.1% 97.8%);
+  --popover: hsl(20 12% 5.6%);
+  --popover-foreground: hsl(60 9.1% 97.8%);
+  --primary: hsl(20.5 90.2% 52%);
+  --action-hover: #1f62c9;
+  --secondary: hsl(12 6.5% 15.1%);
+  --secondary-foreground: hsl(60 9.1% 97.8%);
+  --muted: hsl(12 6.5% 15.1%);
+  --muted-foreground: hsl(24 5.4% 63.9%);
+  --accent: hsl(12 6.5% 15.1%);
+  --accent-foreground: hsl(60 9.1% 97.8%);
+  --destructive: hsl(0 72.2% 50.6%);
+  --border: hsl(12 6.5% 15.1%);
+  --input: hsl(12 6.5% 15.1%);
+  --ring: hsl(20.5 90.2% 52%);
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --font-mono:
+    'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-foreground: var(--action-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
 }
 
 @layer base {
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  a,
+  button {
+    @apply rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-hidden;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--action);
+    color: var(--action-foreground);
+  }
+}
+
+/* Respuesta táctil de todo lo que se puede presionar */
+@utility pressable {
+  transition:
+    transform 160ms var(--ease-out-strong),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@utility text-link {
+  @apply font-medium text-primary underline-offset-4;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      text-decoration-line: underline;
+    }
+  }
+}
+
+/* Entrada escalonada de la cuadrícula: una sola vez, al cargar */
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes card-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.card-grid > * {
+  animation: card-enter 480ms var(--ease-out-strong) backwards;
+}
+
+.card-grid > :nth-child(2) {
+  animation-delay: 50ms;
+}
+.card-grid > :nth-child(3) {
+  animation-delay: 90ms;
+}
+.card-grid > :nth-child(4) {
+  animation-delay: 130ms;
+}
+.card-grid > :nth-child(5) {
+  animation-delay: 165ms;
+}
+.card-grid > :nth-child(6) {
+  animation-delay: 195ms;
+}
+.card-grid > :nth-child(n + 7) {
+  animation-delay: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-grid > * {
+    animation: card-fade 200ms ease backwards;
+  }
+
+  .pressable:active {
+    transform: none;
+  }
+}
+
+/* Borde iluminado que sigue al cursor */
+@media (hover: hover) and (pointer: fine) {
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      var(--primary),
+      transparent
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 250ms ease;
+    pointer-events: none;
+  }
+
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Los iconos salen de detrás de la foto y se acomodan a su alrededor */
+.orbit-item {
+  left: calc(50% + 50% * cos(var(--a)));
+  top: calc(50% + 50% * sin(var(--a)));
+  translate: -50% -50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-item {
+    animation: orbit-out 900ms var(--ease-out-strong) var(--d) backwards;
+  }
+
+  .title-rise {
+    animation: title-rise 700ms var(--ease-out-strong) backwards;
+  }
+
+  .icon-enter > * {
+    animation: icon-enter 400ms var(--ease-out-strong)
+      calc(150ms + var(--i) * 30ms) backwards;
+  }
+
+  @media (scripting: enabled) {
+    [data-in-view] .word {
+      opacity: 0.25;
+      transition: opacity 500ms ease calc(var(--i) * 90ms);
+    }
+    [data-in-view][data-seen] .word {
+      opacity: 1;
+    }
+  }
+
+  .hop:hover .hop-item {
+    animation: hop 420ms var(--ease-out-strong) calc(var(--i) * 45ms);
+  }
+
+  @supports (animation-timeline: view()) {
+    .timeline-line {
+      transform-origin: top;
+      animation: line-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 65%;
+    }
+  }
+}
+
+@keyframes orbit-out {
+  from {
+    opacity: 0;
+    left: 50%;
+    top: 50%;
+    transform: rotate(-90deg) scale(0.5);
+  }
+}
+
+@keyframes title-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes icon-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes hop {
+  40% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes line-grow {
+  from {
+    transform: scaleY(0);
   }
 }

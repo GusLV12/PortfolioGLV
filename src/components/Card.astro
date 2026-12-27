@@ -1,41 +1,35 @@
 ---
+import { ArrowUpRight } from 'lucide-react'
+import { cn } from '../lib/utils'
 import ContentCard from './ContentCard.astro'
-import { Card as ShadcnCard } from './ui/card'
-import { SquareArrowOutUpRight } from 'lucide-react'
 
 interface Props {
   title?: string
   body?: string
-  colSpan?: string
-  rowSpan?: string
+  class?: string
   href?: string
-  colorText?: string
-  icon?: any
 }
 
-const { title, body, colSpan, rowSpan, href, colorText, icon } = Astro.props
+const { title, body, class: className, href } = Astro.props
+const Tag = href ? 'a' : 'section'
 ---
 
-<ShadcnCard
-  className={`card-animate transfor-y-[-40%] align-start perspective-1200 group group relative col-span-1 h-auto w-full flex-none transform justify-start overflow-hidden p-6 shadow-lg transition duration-75 ease-in-out ${
-    colSpan || 'md:col-span-2'
-  } ${rowSpan || ''} ${href ? 'cursor-pointer hover:border-primary' : ''}`}
+<Tag
+  href={href}
+  class={cn(
+    'group spotlight bg-card text-card-foreground relative flex h-full w-full flex-col overflow-hidden rounded-lg border p-6',
+    href && 'pressable hover:border-primary active:scale-[0.99]',
+    className,
+  )}
 >
-  {
-    href ? (
-      <a href={href} class={`block h-full w-full ${colorText || ' '}`}>
-        <SquareArrowOutUpRight
-          className="group-hover:text-primary position absolute right-6 "
-          size={20}
-        />
-        <ContentCard title={title} body={body}>
-          <slot />
-        </ContentCard>
-      </a>
-    ) : (
-      <ContentCard title={title} body={body}>
-        <slot />
-      </ContentCard>
-    )
-  }
-</ShadcnCard>
+  {href && (
+    <ArrowUpRight
+      className="text-muted-foreground group-hover:text-primary absolute top-6 right-6 transition-colors duration-150"
+      size={20}
+      aria-hidden="true"
+    />
+  )}
+  <ContentCard title={title} body={body}>
+    <slot />
+  </ContentCard>
+</Tag>

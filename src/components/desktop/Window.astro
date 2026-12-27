@@ -1,0 +1,72 @@
+---
+import { Maximize2, Minus } from 'lucide-react'
+import { cn } from '../../lib/utils'
+
+interface Props {
+  id: string
+  title: string
+  // Posición y tamaño iniciales en el escritorio, en porcentaje
+  box: [x: number, y: number, w: number, h: number]
+  open?: boolean
+  order?: number
+  class?: string
+}
+
+const {
+  id,
+  title,
+  box,
+  open = false,
+  order = 0,
+  class: className,
+} = Astro.props
+const [x, y, w, h] = box
+const control =
+  'win-control text-muted-foreground hover:text-foreground hover:bg-secondary size-7 place-items-center rounded-sm'
+---
+
+<section
+  id={`win-${id}`}
+  class={cn(
+    'win bg-card flex min-w-0 flex-col overflow-hidden rounded-lg border',
+    className,
+  )}
+  style={`--x:${x}%;--y:${y}%;--w:${w}%;--h:${h}%;--i:${order}`}
+  aria-labelledby={`win-${id}-title`}
+  tabindex="-1"
+  data-window={id}
+  data-open={open ? '' : undefined}
+>
+  <div
+    class="win-bar flex h-10 shrink-0 items-center gap-1 border-b pr-1.5 pl-4"
+    data-drag
+  >
+    <h2
+      id={`win-${id}-title`}
+      class="text-muted-foreground mr-auto truncate font-mono text-xs"
+    >
+      {title}
+    </h2>
+    <slot name="actions" />
+    <button
+      type="button"
+      class={control}
+      data-minimize
+      aria-label={`Minimize ${title}`}
+    >
+      <Minus size={15} aria-hidden="true" />
+    </button>
+    <button
+      type="button"
+      class={control}
+      data-maximize
+      aria-pressed="false"
+      aria-label={`Maximize ${title}`}
+    >
+      <Maximize2 size={13} aria-hidden="true" />
+    </button>
+  </div>
+  <div class="win-body @container min-h-0 flex-1 overflow-auto">
+    <slot />
+  </div>
+</section>

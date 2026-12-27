@@ -1,0 +1,216 @@
+/*
+  Ilustraciones de los proyectos. El estado base es el final: sin JavaScript o
+  con movimiento reducido se ve la escena completa. motion.ts las reproduce una
+  vez al entrar en pantalla.
+*/
+.scene svg {
+  font: 500 17px var(--font-sans);
+}
+.scene .ink {
+  fill: var(--foreground);
+}
+.scene .dim {
+  fill: var(--muted-foreground);
+}
+.scene .soft {
+  fill: var(--secondary);
+}
+.scene .surface {
+  fill: var(--background);
+}
+.scene .hot {
+  fill: var(--primary);
+}
+.scene .cool {
+  fill: var(--action);
+}
+.scene .on-cool {
+  fill: var(--action-foreground);
+}
+.scene .line {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2;
+}
+.scene .line-dim {
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-width: 2.5;
+}
+.scene .line-ink {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.scene .line-hot {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene .s-in,
+.scene .s-pop,
+.scene .s-flash,
+.scene .s-conflict,
+.scene .s-prune,
+.scene .s-beam {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.scene .s-flash {
+  opacity: 0;
+}
+.scene .s-prune {
+  opacity: 0.28;
+}
+.scene .s-flow {
+  stroke-dasharray: 3 15;
+}
+.scene .s-beam {
+  transform-origin: left center;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .scene .s-in {
+    animation: s-in 600ms var(--ease-out-strong) var(--d, 0ms) both paused;
+  }
+  .scene .s-pop {
+    animation: s-pop 420ms var(--ease-out-strong) var(--d, 0ms) both paused;
+  }
+  .scene .s-draw {
+    stroke-dasharray: 1;
+    animation: s-draw var(--t, 700ms) cubic-bezier(0.65, 0, 0.35, 1)
+      var(--d, 0ms) both paused;
+  }
+  .scene .s-wipe {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: s-wipe var(--t, 700ms) cubic-bezier(0.65, 0, 0.35, 1)
+      var(--d, 0ms) both paused;
+  }
+  .scene .s-flash {
+    animation: s-flash var(--t, 1400ms) ease var(--d, 0ms) both paused;
+  }
+  .scene .s-conflict {
+    animation: s-conflict 2600ms var(--ease-out-strong) var(--d, 0ms) both
+      paused;
+  }
+  .scene .s-prune {
+    animation: s-prune 500ms ease var(--d, 0ms) both paused;
+  }
+  .scene .s-flow {
+    animation: s-flow 3000ms linear var(--d, 0ms) both paused;
+  }
+  .scene .s-beam {
+    animation: s-beam 3000ms ease-in-out var(--d, 0ms) both paused;
+  }
+  .scene[data-seen]
+    :is(
+      .s-in,
+      .s-pop,
+      .s-draw,
+      .s-wipe,
+      .s-flash,
+      .s-conflict,
+      .s-prune,
+      .s-flow,
+      .s-beam
+    ) {
+    animation-play-state: running;
+  }
+}
+
+@keyframes s-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--fx, 0px), var(--fy, 0px));
+  }
+}
+@keyframes s-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+@keyframes s-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes s-wipe {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes s-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+}
+@keyframes s-prune {
+  from {
+    opacity: 1;
+  }
+}
+@keyframes s-flow {
+  from {
+    stroke-dashoffset: 216;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes s-beam {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  60% {
+    transform: rotate(14deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+/* Intenta ocupar un horario tomado, rebota y termina en el libre */
+@keyframes s-conflict {
+  0% {
+    opacity: 0;
+    transform: translate(40px, -116px);
+  }
+  22%,
+  34% {
+    opacity: 1;
+    transform: translate(-96px, -58px);
+  }
+  38% {
+    transform: translate(-102px, -58px);
+  }
+  42% {
+    transform: translate(-90px, -58px);
+  }
+  46% {
+    transform: translate(-100px, -58px);
+  }
+  50%,
+  62% {
+    transform: translate(-96px, -58px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,45 +1,52 @@
 ---
-import { WORK } from '../lib/constants'
+import { EXPERIENCE, WORK } from '../lib/constants'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import TopLayout from '../layouts/TopLayout.astro'
 import BottomLayout from '../layouts/BottomLayout.astro'
-
-import { EXPERIENCE } from '../lib/constants'
+import SectionHeading from '../components/SectionHeading.astro'
+import TechList from '../components/TechList.astro'
 ---
 
 <BaseLayout title={WORK.TITLE} description={WORK.DESCRIPTION}>
-  <main class="flex min-h-[80vh] flex-auto flex-col" transition:animate="fade">
+  <main class="flex w-full flex-auto flex-col" transition:animate="fade">
     <TopLayout>
-      <h2
-        class="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0"
-      >
-        {WORK.TITLE}
-      </h2>
+      <p class="text-primary mb-3 font-mono text-sm" aria-hidden="true">
+        $ git log --author=gustavo
+      </p>
+      <SectionHeading level={1}>{WORK.TITLE}</SectionHeading>
     </TopLayout>
     <BottomLayout>
-      <ul>
-        {
-          EXPERIENCE.map((entry) => (
-            <li class="animate mt-4 border-b border-black/10 py-8 first-of-type:mt-0 first-of-type:pt-0 last-of-type:border-none dark:border-white/25">
-              <div class="mb-4 text-sm uppercase">
-                {entry.start} - {entry.end}
+      <div class="relative">
+        <span
+          class="timeline-line bg-primary/50 absolute top-6 bottom-8 left-[5px] w-0.5"
+          aria-hidden="true"
+        />
+        <ul class="divide-y">
+          {EXPERIENCE.map((entry) => (
+            <li class="relative grid gap-x-8 gap-y-3 py-8 pl-7 first:pt-4 sm:grid-cols-[10rem_1fr] sm:pl-8">
+              <span
+                class="bg-primary ring-background absolute top-10 left-0 z-10 size-3 rounded-full ring-4 in-[li:first-child]:top-6"
+                aria-hidden="true"
+              />
+              <p class="text-muted-foreground pt-1 text-sm empty:hidden sm:empty:block">
+                {entry.start && `${entry.start} – ${entry.end}`}
+              </p>
+              <div>
+                <h2 class="text-lg leading-snug font-semibold">
+                  {entry.position}
+                </h2>
+                <p class="font-medium">{entry.company}</p>
+                <ul class="marker:text-muted-foreground mt-4 list-disc space-y-2 pl-5 leading-relaxed text-pretty">
+                  {entry.tasks.map((task) => (
+                    <li>{task}</li>
+                  ))}
+                </ul>
+                <TechList items={entry.stack} class="mt-5" />
               </div>
-              <a
-                href={entry.link ?? ''}
-                class={`font-semibold ${entry?.link ? 'text-primary' : 'text-foreground'}`}
-              >
-                {entry.company}
-              </a>
-              <div class="text-sm font-semibold">{entry.position}</div>
-              <article class="prose dark:prose-invert">
-                {entry.tasks.map((i) => (
-                  <>{i}</>
-                ))}
-              </article>
             </li>
-          ))
-        }
-      </ul>
+          ))}
+        </ul>
+      </div>
     </BottomLayout>
   </main>
 </BaseLayout>

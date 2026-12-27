@@ -1,71 +1,168 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import TopLayout from '../layouts/TopLayout.astro';
-import BottomLayout from '../layouts/BottomLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import Tools from '../components/section-portfolio/Tools.astro';
+import { ArrowUpRight } from 'lucide-react'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import CalendarScene from '../components/scenes/CalendarScene.astro'
+import CameraScene from '../components/scenes/CameraScene.astro'
+import GameScene from '../components/scenes/GameScene.astro'
+import LedgerScene from '../components/scenes/LedgerScene.astro'
+import TechIcon from '../components/TechIcon.astro'
+import TechList from '../components/TechList.astro'
+import { LINKS } from '../lib/constants'
+import { FEATURED, FILTERS, OTHERS, SKILLS } from '../lib/projects'
+import { techIcon } from '../lib/tech'
 
-import { contentfulClient } from '../Auth/auth';
-import type { EntryFieldTypes } from 'contentful';
-
-interface Project {
-  contentTypeId: 'projects';
-  fields: {
-    name: EntryFieldTypes.Text;
-    img: EntryFieldTypes.AssetLink;
-    repository: EntryFieldTypes.Text;
-    description: EntryFieldTypes.Text;
-  };
+const SCENES = {
+  ledger: LedgerScene,
+  calendar: CalendarScene,
+  camera: CameraScene,
+  game: GameScene,
 }
-
-// Obtener todos los proyectos y luego filtrar para excluir 'programmingLanguages'
-const entries = contentfulClient
-  ? await contentfulClient.getEntries<Project>({
-      content_type: 'projects',
-    })
-  : { items: [] };
-
-const filteredEntries = entries.items.filter((entry: any) => {
-  const contentType = entry.sys.contentType.sys.id;
-  return contentType !== 'programmingLanguages' && contentType !== 'developmentTools';
-});
-
+const total = FEATURED.length + OTHERS.length
 ---
 
 <BaseLayout
-  title="Portfolio"
-  description="Projects and some clone's that I did"
+  title="Portfolio - Gustavo Linares"
+  description="Projects by Gustavo Linares: web platforms, APIs, Android and desktop software, with their source code."
 >
-  <main class="flex min-h-[80vh] flex-auto flex-col" transition:animate="slide">
-    <TopLayout>
-      <h2 class="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0">
-        Fulfilled Projects
-      </h2>
-    </TopLayout>
-    <BottomLayout>
-      <div class="flex w-full flex-wrap justify-center gap-2">
-        {
-          filteredEntries.map((entry: any) => {
-            const imgUrl = entry?.fields?.img?.fields?.file?.url;
-            if (!imgUrl || typeof imgUrl !== 'string') {
-              console.error('Invalid image URL:', imgUrl);
-              return null;
-            }
-            return (
-              <ProjectCard
-                key={entry?.sys?.id}
-                href={entry?.fields?.repository}
-                heading={entry?.fields?.name}
-                subheading={entry?.fields?.description}
-                imagePath={imgUrl}
-                altText={entry?.fields?.img?.fields.title}
-                class="w-full sm:w-2/5"
-              />
-            );
-          })
-        }
+  <main
+    class="mx-auto w-full max-w-6xl flex-auto px-4 pt-12 pb-10 md:px-6 md:pt-20"
+    transition:animate="fade"
+  >
+    <header class="grid gap-x-12 gap-y-10 lg:grid-cols-[5fr_7fr] lg:items-end">
+      <div>
+        <p class="text-primary mb-3 font-mono text-sm" aria-hidden="true">
+          $ ls ~/projects<span data-filter-command></span>
+        </p>
+        <h1 class="overflow-hidden pb-2 text-5xl font-bold tracking-tight md:text-7xl">
+          <span class="title-rise block">Projects</span>
+        </h1>
+        <p class="text-muted-foreground mt-3 max-w-[42ch] text-lg leading-relaxed text-pretty">
+          Web platforms, APIs, Android and desktop software. Each one links to
+          its source code.
+        </p>
       </div>
-    </BottomLayout>
-    <Tools />
+      <div data-filter>
+        <h2 class="text-sm font-medium">Filter by technology</h2>
+        <div class="icon-enter mt-3 flex flex-wrap gap-2">
+          {FILTERS.map((tech, i) => (
+            <button
+              type="button"
+              data-tech={tech}
+              aria-pressed="false"
+              style={`--i:${i}`}
+              class="pressable bg-card hover:border-foreground/40 aria-pressed:border-primary aria-pressed:bg-secondary inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium"
+            >
+              <TechIcon name={tech} />
+              {tech}
+            </button>
+          ))}
+        </div>
+        <p
+          data-filter-status
+          aria-live="polite"
+          class="text-muted-foreground mt-3 text-sm"
+        >
+          Showing all {total} projects
+        </p>
+      </div>
+    </header>
+
+    <div class="mt-12 md:mt-16" data-project-group>
+      {FEATURED.map((project) => {
+        const Illustration = SCENES[project.scene]
+        return (
+          <article
+            data-stack={JSON.stringify(project.stack)}
+            class="grid items-center gap-x-12 gap-y-7 border-t py-10 md:py-14 lg:grid-cols-[7fr_5fr]"
+          >
+            <Illustration />
+            <div class="max-w-[65ch]">
+              <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">
+                <a
+                  href={project.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="group hover:text-primary transition-colors duration-150"
+                >
+                  {project.name}
+                  <ArrowUpRight
+                    className="text-muted-foreground group-hover:text-primary ml-2 inline size-5 align-baseline transition duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              </h2>
+              <p class="text-muted-foreground mt-2 text-sm">
+                {[project.role, project.status].filter(Boolean).join(' · ')}
+              </p>
+              <p class="mt-4 leading-relaxed text-pretty">{project.summary}</p>
+              <ul class="marker:text-primary mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-pretty">
+                {project.highlights.map((highlight) => (
+                  <li>{highlight}</li>
+                ))}
+              </ul>
+              <TechList items={project.stack} class="mt-6" />
+            </div>
+          </article>
+        )
+      })}
+    </div>
+
+    <section class="border-t pt-10 md:pt-14" data-project-group>
+      <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">
+        More projects
+      </h2>
+      <ul class="mt-6">
+        {OTHERS.map((project) => (
+          <li
+            data-stack={JSON.stringify(project.stack)}
+            class="border-b last:border-b-0"
+          >
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noreferrer"
+              class="group grid gap-x-8 gap-y-2 py-5 md:grid-cols-[14rem_1fr_17rem] md:items-center"
+            >
+              <span class="group-hover:text-primary font-medium transition duration-200 group-hover:translate-x-1">
+                {project.name}
+              </span>
+              <span class="leading-relaxed text-pretty">{project.summary}</span>
+              <TechList items={project.stack} class="md:justify-end" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <a
+      href={`${LINKS.github}?tab=repositories`}
+      target="_blank"
+      rel="noreferrer"
+      class="text-link mt-4 inline-block py-1.5"
+    >
+      See all repositories on GitHub
+    </a>
+
+    <section class="mt-14 border-t pt-10 md:mt-20 md:pt-14">
+      <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">Skills</h2>
+      <dl class="mt-8 space-y-7">
+        {SKILLS.map(({ area, items }) => (
+          <div class="grid gap-x-8 gap-y-3 md:grid-cols-[14rem_1fr]">
+            <dt class="text-muted-foreground">{area}</dt>
+            <dd class="hop flex flex-wrap gap-x-6 gap-y-3">
+              {items.map((item, i) => (
+                <span class="inline-flex items-center gap-2 font-medium">
+                  {techIcon(item) && (
+                    <span class="hop-item" style={`--i:${i}`}>
+                      <TechIcon name={item} class="size-6" />
+                    </span>
+                  )}
+                  {item}
+                </span>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   </main>
 </BaseLayout>

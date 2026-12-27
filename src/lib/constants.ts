@@ -1,14 +1,9 @@
-import type { Site, Page, Project, Logo } from './types'
-
-export const loaderAnimation = [
-  '.loader',
-  { opacity: [1, 0], pointerEvents: 'none' },
-  { easing: 'ease-out' },
-]
+import type { Experience, Page, Site } from './types'
 
 export const LINKS = {
   github: 'https://github.com/GusLV12/',
   linkedin: 'https://www.linkedin.com/in/gustavo-linares-villegas-5a39a325a/',
+  cv: '/CV-ats-GLV.pdf',
   mail: 'mailto:guslinaresv@gmail.com',
   instagram: 'https://www.instagram.com/ancap.tattoo/',
   medium: '#',
@@ -65,146 +60,99 @@ export const STUDIES = [
     title: '...',
     institution: 'ESCOM',
     link: 'https://www.escom.ipn.mx/',
-    date: '2024 - 2025',
+    date: '2023 - Present',
   },
 ]
 
-export const EXPERIENCE = [
+export const EXPERIENCE: Experience[] = [
   {
-    company: 'WebDECero',
-    location: 'CDMX, México',
-    position: 'Software Engineer, Frontend',
-    start: '2024',
-    link: 'https://straico.https://www.webdecero.com/',
-    end: 'present',
+    company: 'Compuevolución',
+    position: 'Full Stack .NET Developer',
+    start: 'March 2025',
+    end: 'Present',
     tasks: [
-      'Development internal platform with the use of React, Redux, and Material UI',
-      'Development of pages for various clients using React, Redux and Material UI',
-      'Testing and debugging',
+      'Developed and maintained full stack solutions with C#, .NET 10, ASP.NET Core, REST APIs and TypeScript, keeping internal and customer workflows reliable.',
+      'Fixed CFDI electronic invoicing and stamping errors, reducing administrative mistakes.',
+      'Corrected the subscription license validity logic, improving visibility of renewals.',
+      'Reviewed and documented licensing data in Microsoft Partner Center to detect inconsistencies.',
+      'Implemented an audit trail linked to support tickets to make changes traceable.',
+      'Resolved data persistence defects through root cause analysis.',
+      'Designed interface mockups and the home dashboard of an internal management platform.',
+    ],
+    highlights: [
+      {
+        title: 'Full stack delivery',
+        text: 'C#, .NET 10, ASP.NET Core, REST APIs and TypeScript behind internal and customer workflows.',
+      },
+      {
+        title: 'Electronic invoicing',
+        text: 'Fixed CFDI and stamping errors, reducing administrative mistakes.',
+      },
+      {
+        title: 'Subscription licensing',
+        text: 'Corrected the validity logic, so renewals are easier to track.',
+      },
+      {
+        title: 'Traceability',
+        text: 'Built an audit trail linked to support tickets.',
+      },
+    ],
+    stack: ['C#', '.NET 10', 'TypeScript'],
+  },
+  {
+    company: 'WebDeCero',
+    position: 'Web Developer',
+    start: 'January 2024',
+    end: 'February 2025',
+    tasks: [
+      'Optimized the performance and accessibility of web applications, applying UI/UX principles and WCAG standards.',
+      'Designed, developed and maintained APIs and microservices to integrate systems.',
+      'Built responsive interfaces for mobile and desktop with React, Vue, Svelte and Next.js.',
+      'Developed and optimized databases to ensure integrity and performance.',
+      'Deployed and maintained applications on AWS, Azure, Google Cloud, DigitalOcean and Plesk, automating CI/CD processes.',
+    ],
+    highlights: [
+      {
+        title: 'Interfaces',
+        text: 'Responsive web apps with React, Vue, Svelte and Next.js.',
+      },
+      {
+        title: 'APIs and data',
+        text: 'APIs, microservices and databases that connect systems.',
+      },
+      {
+        title: 'Speed and accessibility',
+        text: 'Faster pages that follow WCAG standards.',
+      },
+      {
+        title: 'Cloud',
+        text: 'Deployments and CI/CD on AWS, Azure and Google Cloud.',
+      },
+    ],
+    stack: [
+      'React',
+      'Vue',
+      'Svelte',
+      'Next.js',
+      'AWS',
+      'Azure',
+      'Google Cloud',
     ],
   },
+  {
+    company: 'NISSAN',
+    position: 'Data Analysis Intern',
+    start: 'July 2023',
+    end: 'December 2023',
+    tasks: [
+      'Analyzed data at the Mexico City (CDMX) level using Python, PyTorch and Excel.',
+    ],
+    highlights: [
+      {
+        title: 'Data analysis',
+        text: 'Analyzed data at the Mexico City level with Python, PyTorch and Excel.',
+      },
+    ],
+    stack: ['Python', 'PyTorch', 'Excel'],
+  },
 ]
-
-// Projects List
-export const projects: Project[] = [
-  {
-    name: 'Buscador de imagenes.',
-    img: '/public/images/Buscador de imagenes.png',
-    repositorio: 'https://github.com/example/project-one',
-    description: 'Buscador de imagenes creado con React y consumiendo servicios de unplash.',
-  },
-  {
-    name: 'Interfaz.',
-    img: '/public/images/Interfaz-Java.png',
-    repositorio: 'https://github.com/example/project-two',
-    description: 'Interfaz creada con Java, permite registrar nombre y edad y colocarla en una base de datos.',
-  },
-  {
-    id: '2',
-    name: 'Calculadora.',
-    img: '/public/images/Calculadora.png',
-    repositorio: 'https://github.com/example/project-two',
-    description: 'Creada con React.',
-  },
-  {
-    id: '2',
-    name: 'Snake Game',
-    img: '/public/images/Snake retro.png',
-    repositorio: 'https://github.com/example/project-two',
-    description: 'Juego retro snake.',
-  },
-  {
-    id: '2',
-    name: 'Generador de contraseñas.',
-    img: '/public/images/Generador_pass.png',
-    repositorio: 'https://github.com/example/project-two',
-    description: 'Generadro de contraseñas con diferentes caracteres.',
-  },
-  {
-    id: '2',
-    name: 'To do.',
-    img: '/public/images/MisTareas.png',
-    repositorio: 'https://github.com/example/project-two',
-    description: 'Un creador de tareas usando la librería reduxToolkit.',
-  },
-  {
-    id: '2',
-    name: 'Reloj',
-    img: '/public/images/Reloj.png',
-    repositorio: 'https://github.com/example/project-two',
-    description: 'Reloj que muestra la hora de México, creado con vanilla Javascript',
-  },
-  
-];
-
-export const languages: Logo[] = [
-  {
-    logo: 'public/languages/c++.svg'
-  },
-  {
-    logo: 'public/languages/c.svg'
-  },
-  {
-    logo: 'public/languages/css.svg'
-  },
-  {
-    logo: 'public/languages/html5.svg'
-  },
-  {
-    logo: 'public/languages/javascript.svg'
-  },
-  {
-    logo: 'public/languages/java.svg'
-  },
-  {
-    logo: 'public/languages/mongodb.svg'
-  },
-  {
-    logo: 'public/languages/mysql.svg'
-  },
-  {
-    logo: 'public/languages/postgresql.svg'
-  },
-  {
-    logo: 'public/languages/python.svg'
-  },
-  {
-    logo: 'public/languages/icons8-react.svg'
-  },
-  {
-    logo: 'public/languages/icons8-nextjs.svg'
-  },
-  {
-    logo: 'public/languages/icons8-google-cloud.svg'
-  },
-];
-
-export const tools: Logo[] = [
-  {
-    logo: 'public/tools/git.svg'
-  },
-  {
-    logo: 'public/tools/github.svg'
-  },
-  {
-    logo: 'public/tools/linux.svg'
-  },
-  {
-    logo: 'public/tools/visual-studio.svg'
-  },
-  {
-    logo: 'public/tools/vscode.svg'
-  },
-  {
-    logo: 'public/tools/windows.svg'
-  },
-  {
-    logo: 'public/tools/icons8-figma.svg'
-  },
-  {
-    logo: 'public/tools/icons8-webflow.svg'
-  },
-  {
-    logo: 'public/tools/wordpress.svg'
-  },
-];

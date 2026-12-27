@@ -1,30 +1,42 @@
-import React, { useEffect, useState } from 'react'
-import moment from 'moment-timezone'
+import { useEffect, useState } from 'react'
 
 interface TimezoneProps {
   timezone: string
 }
 
 const Timezone = ({ timezone }: TimezoneProps) => {
-  const [dateTime, setDateTime] = useState('')
+  // Vacío en el servidor: la hora solo se conoce en el navegador
+  const [now, setNow] = useState<Date | null>(null)
 
   useEffect(() => {
-    const zone = moment.tz.zone(timezone) ? timezone : 'America/Mexico_City'
-    const updateDateTime = () => {
-      const now = moment().tz(zone)
-      setDateTime(now.format('dddd, DD MMMM YYYY [a] h:mm:ss A'))
-    }
-
-    updateDateTime()
-    const interval = setInterval(updateDateTime, 1000)
+    setNow(new Date())
+    const interval = setInterval(() => setNow(new Date()), 1000)
 
     return () => clearInterval(interval)
-  }, [timezone])
+  }, [])
+
+  const time = now?.toLocaleTimeString('en-US', {
+    timeZone: timezone,
+    hour: 'numeric',
+    minute: '2-digit',
+    second: '2-digit',
+  })
+  const date = now?.toLocaleDateString('en-GB', {
+    timeZone: timezone,
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
 
   return (
-    <div>
-      <p>{dateTime}</p>
-      <p className="text-sm text-gray-500">CDMX, Mexico mx.</p>
+    <div className="mt-auto pt-4">
+      <p className="min-h-10 text-4xl leading-10 font-semibold tracking-tight tabular-nums">
+        {time}
+      </p>
+      <p className="mt-2 min-h-5 text-sm text-muted-foreground">
+        {date && `${date}, `}Mexico City, México
+      </p>
     </div>
   )
 }

@@ -1,24 +1,16 @@
 import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
-import tailwind from '@astrojs/tailwind'
+import tailwindcss from '@tailwindcss/vite'
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.CI
-    ? 'https://astro-shadcn-ui-template.vercel.app'
-    : 'http://localhost:4321',
+  // SITE_URL permite cambiar el dominio por entorno.
+  site: process.env.SITE_URL || 'https://portfolio-glv.vercel.app',
   devToolbar: {
     enabled: false,
   },
   vite: {
-    optimizeDeps: {
-      include: ['react-dom/client'],
-    },
+    plugins: [tailwindcss()],
   },
-  integrations: [
-    react(),
-    tailwind({
-      applyBaseStyles: false,
-    }),
-  ],
+  integrations: [react()],
 })

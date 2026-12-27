@@ -1,0 +1,25 @@
+---
+import { cn } from '../lib/utils'
+import TechIcon from './TechIcon.astro'
+
+interface Props {
+  items: string[]
+  class?: string
+}
+
+const { items, class: className } = Astro.props
+---
+
+<ul
+  class={cn(
+    'text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-2 text-sm',
+    className,
+  )}
+>
+  {items.map((item) => (
+    <li class="inline-flex items-center gap-1.5">
+      <TechIcon name={item} class="size-4.5" />
+      {item}
+    </li>
+  ))}
+</ul>

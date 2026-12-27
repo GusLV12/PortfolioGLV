@@ -5,5 +5,6 @@ export default {
   semi: false,
   singleQuote: true,
   endOfLine: 'lf',
+  tailwindStylesheet: './src/styles/globals.css',
   plugins: ['prettier-plugin-astro', 'prettier-plugin-tailwindcss'],
 }

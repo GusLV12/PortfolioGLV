@@ -1,0 +1,27 @@
+---
+import { techIcon } from '../lib/tech'
+import { cn } from '../lib/utils'
+
+interface Props {
+  name: string
+  class?: string
+}
+
+const { name, class: className } = Astro.props
+const icon = techIcon(name)
+---
+
+{icon && (
+  <img
+    src={icon.src}
+    alt=""
+    width="32"
+    height="32"
+    loading="lazy"
+    class={cn(
+      'size-5 shrink-0 object-contain',
+      icon.invert && 'dark:hue-rotate-180 dark:invert',
+      className,
+    )}
+  />
+)}

@@ -1,0 +1,33 @@
+---
+// El nombre completo reserva su espacio: al borrarse, nada se mueve.
+const NAME = 'Gustavo Linares Villegas'
+const NICKNAME = 'GusLV'
+---
+
+<h1
+  class="text-2xl leading-tight font-bold tracking-tight @lg:text-3xl"
+  data-typed
+>
+  <span class="sr-only">{NAME}</span>
+  <span class="relative block" aria-hidden="true">
+    <span class="block" data-text>
+      {NAME.split(' ').map((word, i, words) => (
+        <>
+          <span class="inline-block whitespace-nowrap">
+            {[...word].map((char) => (
+              <span class="char">{char}</span>
+            ))}
+          </span>
+          {i < words.length - 1 && ' '}
+        </>
+      ))}
+    </span>
+    <span class="absolute top-0 left-0 whitespace-nowrap" data-text>
+      {[...NICKNAME].map((char) => (
+        <span class="char" data-off>
+          {char}
+        </span>
+      ))}
+    </span>
+  </span>
+</h1>

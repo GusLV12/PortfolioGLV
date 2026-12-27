@@ -1,0 +1,16 @@
+---
+interface Props {
+  command: string
+}
+
+const { command } = Astro.props
+---
+
+<p
+  class="prompt text-primary mb-4 w-fit max-w-full font-mono text-sm"
+  style={`--n:${command.length + 2}`}
+  data-in-view
+  aria-hidden="true"
+>
+  <span class="block truncate">$ {command}</span>
+</p>

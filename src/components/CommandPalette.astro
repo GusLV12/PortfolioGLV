@@ -1,0 +1,112 @@
+---
+import {
+  BriefcaseBusiness,
+  Copy,
+  FileText,
+  FolderGit2,
+  House,
+  LayoutGrid,
+  ListTree,
+  Search,
+  SunMoon,
+} from 'lucide-react'
+import BrandIcon from './BrandIcon.astro'
+import { LINKS } from '../lib/constants'
+
+const PAGES = [
+  { label: 'Go home', hint: 'cd ~', href: '/', Icon: House },
+  {
+    label: 'Where I have worked',
+    hint: 'cd ~/work',
+    href: '/#work',
+    Icon: BriefcaseBusiness,
+  },
+  {
+    label: 'Featured projects',
+    hint: 'cd ~/projects',
+    href: '/#projects',
+    Icon: FolderGit2,
+  },
+  {
+    label: 'All projects',
+    hint: 'ls -a ~/projects',
+    href: '/portfolio',
+    Icon: LayoutGrid,
+  },
+  { label: 'Full experience', hint: 'git log', href: '/work', Icon: ListTree },
+]
+const item =
+  'palette-item flex h-11 w-full items-center gap-3 px-3 text-left text-sm font-medium'
+const hint = 'text-muted-foreground ml-auto font-mono text-xs font-normal'
+---
+
+<dialog
+  class="palette bg-card text-foreground border"
+  aria-label="Command palette"
+  data-palette
+>
+  <label class="flex items-center gap-3 border-b px-4">
+    <Search
+      size={18}
+      className="text-muted-foreground shrink-0"
+      aria-hidden="true"
+    />
+    <span class="sr-only">Search commands</span>
+    <input
+      type="text"
+      placeholder="Type a command"
+      autocomplete="off"
+      spellcheck="false"
+      autofocus
+      class="placeholder:text-muted-foreground h-13 min-w-0 flex-1 bg-transparent outline-none max-sm:text-base"
+    />
+    <kbd class="text-muted-foreground rounded-sm border px-1.5 py-0.5 font-mono text-xs">
+      Esc
+    </kbd>
+  </label>
+  <ul class="max-h-[min(24rem,55dvh)] overflow-auto p-2" data-palette-list>
+    {PAGES.map(({ label, hint: text, href, Icon }) => (
+      <li>
+        <a href={href} class={item}>
+          <Icon size={18} aria-hidden="true" />
+          {label}
+          <span class={hint}>{text}</span>
+        </a>
+      </li>
+    ))}
+    <li>
+      <a href={LINKS.cv} data-open-cv class={item}>
+        <FileText size={18} aria-hidden="true" />
+        Open resume<span class={hint}>open resume.pdf</span>
+      </a>
+    </li>
+    <li>
+      <button type="button" data-copy="guslinaresv@gmail.com" class={item}>
+        <Copy size={18} aria-hidden="true" />
+        <span data-copy-label>Copy my email</span>
+        <span class={hint}>copy email</span>
+      </button>
+    </li>
+    <li>
+      <button type="button" data-palette-theme class={item}>
+        <SunMoon size={18} aria-hidden="true" />
+        Switch theme<span class={hint}>theme</span>
+      </button>
+    </li>
+    <li>
+      <a href={LINKS.github} target="_blank" rel="noreferrer" class={item}>
+        <BrandIcon name="github" />
+        GitHub<span class={hint}>git remote</span>
+      </a>
+    </li>
+    <li>
+      <a href={LINKS.linkedin} target="_blank" rel="noreferrer" class={item}>
+        <BrandIcon name="linkedin" />
+        LinkedIn<span class={hint}>whoami</span>
+      </a>
+    </li>
+  </ul>
+  <p class="text-muted-foreground px-5 pb-5 text-sm" data-palette-empty hidden>
+    Command not found. Try projects, resume or theme.
+  </p>
+</dialog>

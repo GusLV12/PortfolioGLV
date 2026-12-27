@@ -7,8 +7,6 @@ interface Props {
 const { title, body } = Astro.props
 ---
 
-<>
-  {title && <h2 class="z-20 m-0 text-xl font-bold">{title}</h2>}
-  {body && <p class="m-0 text-base font-light">{body}</p>}
-  <slot />
-</>
+{title && <h2 class="pr-8 text-xl font-bold tracking-tight">{title}</h2>}
+{body && <p class="text-muted-foreground mt-1 text-sm">{body}</p>}
+<slot />
